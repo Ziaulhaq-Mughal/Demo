@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayaan Mobile Shop — Mobile Phones on Easy Installments</title>
+<meta name="description" content="Demo website for Ayaan Mobile Shop — har mobile asaan qiston par. Tecno, Infinix, Samsung, Vivo, Redmi aur iPhone sample installment plans ke saath.">
+<style>
+:root{
+  --bg:#070b14; --bg2:#0b1120; --card:#111a2e; --card2:#16223c;
+  --blue:#3b82f6; --blue2:#7db4ff; --cream:#eef4ff; --muted:#a9bcd9;
+  --line:rgba(59,130,246,.30); --green:#25d366;
+  --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+a{color:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.topbar{background:#04060c;color:var(--muted);font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+.topbar strong{color:var(--blue2)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(7,11,20,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(59,130,246,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#bcd8ff,var(--blue) 55%,#1d4ed8);color:#061224;font-weight:900;font-size:1.25rem;box-shadow:0 10px 25px rgba(59,130,246,.25)}
+.logo b{font-size:1.22rem;letter-spacing:.02em;line-height:1}
+.logo span{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-weight:650;font-size:.95rem}
+.links a:hover{color:var(--blue2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-blue{background:linear-gradient(135deg,var(--blue2),var(--blue));color:#081426;box-shadow:0 12px 30px rgba(59,130,246,.25)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.btn-wa{background:var(--green);color:#06150b}
+.hero{position:relative;overflow:hidden;background:#05080f}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(59,130,246,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(37,211,102,.14),transparent 40%),linear-gradient(140deg,#0d1b36,#070b14 60%);transform:scale(1.03)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 34%)}
+.hero .wrap{position:relative;z-index:2;padding:92px 0 84px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.72fr);gap:46px;align-items:end}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--blue2);border:1px solid var(--line);background:rgba(0,0,0,.32);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#69d97b;box-shadow:0 0 0 5px rgba(105,217,123,.15)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2.7rem,7vw,5.2rem);letter-spacing:-.035em;margin:20px 0 18px}
+h1 em{color:var(--blue2);font-style:normal}
+.lede{font-size:clamp(1.05rem,2vw,1.28rem);color:#dceaff;max-width:650px;margin:0 0 28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px}
+.trust{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 12px;font-weight:750;font-size:.9rem;color:#fff}
+.pill.blue{border-color:var(--line);color:var(--blue2);background:rgba(59,130,246,.12)}
+.hero-card{background:rgba(10,17,32,.88);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:1.45rem;margin-bottom:6px}
+.hero-card p{margin:0;color:var(--muted)}
+.badge-big{display:inline-block;color:#081426;background:linear-gradient(135deg,var(--blue2),var(--blue));font-size:.8rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px;border-top:1px dashed rgba(59,130,246,.35);padding-top:13px}
+.price{font-size:1.45rem;color:var(--blue2);font-weight:900}
+.small{font-size:.86rem;color:var(--muted)}
+section{padding:78px 0}
+.section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:30px}
+.kicker{color:var(--blue2);letter-spacing:.16em;text-transform:uppercase;font-weight:900;font-size:.78rem;margin-bottom:9px}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.025em}
+.section-head p{max-width:520px;color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:24px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.card .body{padding:22px}
+.tag{display:inline-block;color:#081426;background:var(--blue2);font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 8px;margin-bottom:10px}
+.card h3{font-size:1.28rem;margin-bottom:7px}
+.card p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:13px}
+.card-foot b{color:var(--blue2);font-size:1.15rem}
+.card-foot span{color:var(--muted);font-size:.83rem}
+.phones-section{background:#05080f}
+.phone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.phone{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:26px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.phone h3{font-size:1.4rem;margin-bottom:8px}
+.phone .total{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.plan{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed rgba(59,130,246,.35);padding-top:13px}
+.plan b{color:var(--blue2);font-size:1.3rem}
+.plan span{color:var(--muted);font-size:.85rem;text-align:right}
+.note{color:#8298bd;font-size:.86rem;margin-top:14px}
+.steps{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.step-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#081426;font-weight:900;font-size:1.05rem;margin-bottom:12px}
+.notestrip{background:rgba(59,130,246,.10);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:20px 0}
+.notestrip p{margin:0;color:var(--blue2);font-weight:700}
+.visit{background:linear-gradient(135deg,#0a1526,#070b14 58%)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:28px}
+.panel h3{font-size:1.55rem;margin-bottom:14px}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.panel li:last-child{border:0}
+.cta{background:radial-gradient(circle at 20% 20%,rgba(59,130,246,.28),transparent 32%),linear-gradient(135deg,#0d1b36,#08101f);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cta p{color:var(--muted);max-width:620px;margin:14px auto 26px}
+footer{padding:34px 0 110px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.07);padding-top:24px}
+.sticky-call{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none;gap:10px}
+.sticky-call a{flex:1;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+@media(max-width:940px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:64px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .phone-grid,.visit-grid{grid-template-columns:1fr}
+  .section-head{display:block}.section-head p{margin-top:12px}
+}
+@media(max-width:640px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .links{display:none}
+  .cards{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .sticky-call{display:flex}
+  .nav .btn-blue{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div>Ayaan Mobile Shop</div>
+    <div>Ab har mobile <strong>asaan qiston par</strong></div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="mark">A</span>
+      <span><b>Ayaan Mobile Shop</b><span>Easy Installments</span></span>
+    </a>
+    <nav class="links">
+      <a href="#kyun">Kyun Ayaan?</a>
+      <a href="#mobiles">Mobiles &amp; Plans</a>
+      <a href="#tareeqa">Qist ka Tareeqa</a>
+      <a href="#rabta">Rabta</a>
+      <!-- PLACEHOLDER NUMBER - replace with shop's real WhatsApp number -->
+      <a class="btn btn-blue" href="tel:+923000000000">Call Now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Easy Installments Available</span>
+      <h1>Ayaan <em>Mobile Shop</em></h1>
+      <p class="lede">Ab har mobile asaan qiston par! Pasandeeda mobile aaj hi lein aur qeemat asaan monthly qiston mein ada karein — tamam mashhoor brands, original warranty ke saath.</p>
+      <div class="hero-actions">
+        <!-- PLACEHOLDER NUMBER - replace with shop's real WhatsApp number -->
+        <a class="btn btn-blue" href="tel:+923000000000">📞 Call Karein</a>
+        <a class="btn btn-wa" href="https://wa.me/923000000000?text=Assalam-o-Alaikum,%20mujhe%20installment%20par%20mobile%20chahiye" target="_blank" rel="noopener">WhatsApp Karein</a>
+        <a class="btn btn-ghost" href="#mobiles">Plans Dekhein</a>
+      </div>
+      <div class="trust">
+        <span class="pill blue">Easy Installments Available</span>
+        <span class="pill">Original Warranty</span>
+        <span class="pill">Tamam Brands</span>
+        <span class="pill">Exchange Sahulat</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <span class="badge-big">Easy Installments Available</span>
+      <h3>Mahina sirf Rs 2,750 se shuru</h3>
+      <p>Chhoti monthly qist, bara mobile. 12 mah ki asaan plans — sample plans neeche dekhein.</p>
+      <div class="price-row">
+        <span class="small">Misal ke tor par<br><b style="color:var(--cream)">Infinix Hot 40</b></span>
+        <span class="price">Rs 2,750<small style="font-size:.8rem;color:var(--muted)">/month</small></span>
+      </div>
+      <p class="small" style="margin-top:10px">Sample price / sample plan — shop par confirm karein.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="kyun">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Kyun Ayaan Mobile Shop</div>
+        <h2>Qiston par mobile, bina pareshani</h2>
+      </div>
+      <p>Har customer ke budget ke mutabiq plan — shaffaf sharait, koi chhupa charge nahi.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="body">
+        <span class="tag">Qistain</span>
+        <h3>Asaan Monthly Qistain</h3>
+        <p>12 mah tak ki asaan monthly qistain — apne budget ke mutabiq plan chunein.</p>
+        <div class="card-foot"><b>Rs 2,750</b><span>se shuru / month · sample</span></div>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="tag">Brands</span>
+        <h3>Tamam Mashhoor Brands</h3>
+        <p>Tecno, Infinix, Samsung, Vivo, Redmi, iPhone — har range ka mobile dastiyab.</p>
+        <div class="card-foot"><b>6+</b><span>brands mojood hain</span></div>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="tag">Warranty</span>
+        <h3>Original Warranty</h3>
+        <p>Har mobile official warranty ke saath — bilkul original aur sealed pack.</p>
+        <div class="card-foot"><b>100%</b><span>original mobiles</span></div>
+      </div></article>
+      <article class="card"><div class="body">
+        <span class="tag">Exchange</span>
+        <h3>Purana Mobile Exchange</h3>
+        <p>Apna purana mobile dein aur naye mobile ki qeemat mazeed kam karwayein.</p>
+        <div class="card-foot"><b>Exchange</b><span>sahulat mojood hai</span></div>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="phones-section" id="mobiles">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Mashhoor Mobiles</div>
+        <h2>Mobiles &amp; installment plans</h2>
+      </div>
+      <p>Neeche tamam plans sample hain — asal qeematain aur sharait shop par confirm karein.</p>
+    </div>
+    <div class="phone-grid">
+      <article class="phone">
+        <span class="tag">Tecno</span>
+        <h3>Tecno Camon 20</h3>
+        <p class="total">Kul qeemat: <b style="color:var(--cream)">Rs 39,999</b></p>
+        <div class="plan"><b>Rs 3,334</b><span>per month × 12 qistain<br>Sample price / sample plan</span></div>
+      </article>
+      <article class="phone">
+        <span class="tag">Infinix</span>
+        <h3>Infinix Hot 40</h3>
+        <p class="total">Kul qeemat: <b style="color:var(--cream)">Rs 32,999</b></p>
+        <div class="plan"><b>Rs 2,750</b><span>per month × 12 qistain<br>Sample price / sample plan</span></div>
+      </article>
+      <article class="phone">
+        <span class="tag">Samsung</span>
+        <h3>Samsung Galaxy A15</h3>
+        <p class="total">Kul qeemat: <b style="color:var(--cream)">Rs 49,999</b></p>
+        <div class="plan"><b>Rs 4,167</b><span>per month × 12 qistain<br>Sample price / sample plan</span></div>
+      </article>
+      <article class="phone">
+        <span class="tag">Vivo</span>
+        <h3>Vivo Y28</h3>
+        <p class="total">Kul qeemat: <b style="color:var(--cream)">Rs 43,999</b></p>
+        <div class="plan"><b>Rs 3,667</b><span>per month × 12 qistain<br>Sample price / sample plan</span></div>
+      </article>
+      <article class="phone">
+        <span class="tag">Redmi</span>
+        <h3>Redmi 13</h3>
+        <p class="total">Kul qeemat: <b style="color:var(--cream)">Rs 36,999</b></p>
+        <div class="plan"><b>Rs 3,084</b><span>per month × 12 qistain<br>Sample price / sample plan</span></div>
+      </article>
+      <article class="phone">
+        <span class="tag">Apple</span>
+        <h3>iPhone 13</h3>
+        <p class="total">Kul qeemat: <b style="color:var(--cream)">Rs 184,999</b></p>
+        <div class="plan"><b>Rs 15,417</b><span>per month × 12 qistain<br>Sample price / sample plan</span></div>
+      </article>
+    </div>
+    <p class="note">Tamam qeematain aur plans sample hain (Sample price / sample plan) — asal rates shop par confirm karein.</p>
+  </div>
+</section>
+
+<section class="steps" id="tareeqa">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Installment ka Tareeqa</div>
+        <h2>Sirf 4 asaan steps</h2>
+      </div>
+      <p>Shop par aayein, chand minute mein process mukammal karein aur mobile ghar le jayein.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="body">
+        <div class="step-num">1</div>
+        <h3>Mobile Pasand Karein</h3>
+        <p>Apni pasand aur budget ke mutabiq koi bhi mobile chunein.</p>
+      </div></article>
+      <article class="card"><div class="body">
+        <div class="step-num">2</div>
+        <h3>CNIC &amp; Maloomat Dein</h3>
+        <p>Apna CNIC aur zaroori maloomat dein — process chand minute ka hai.</p>
+      </div></article>
+      <article class="card"><div class="body">
+        <div class="step-num">3</div>
+        <h3>Pehli Qist Ada Karein</h3>
+        <p>Pehli qist / advance ada karein aur plan confirm karwayein.</p>
+      </div></article>
+      <article class="card"><div class="body">
+        <div class="step-num">4</div>
+        <h3>Mobile Ghar Le Jayein</h3>
+        <p>Bass! Apna naya mobile usi din ghar le jayein.</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<div class="notestrip">
+  <div class="wrap">
+    <p>Qist ki sharait shop par confirm karein — ye demo website hai, qeematain sample hain.</p>
+  </div>
+</div>
+
+<section class="visit" id="rabta">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Rabta Karein</div>
+        <h2>Apna mobile aaj hi book karein</h2>
+      </div>
+      <p>Call ya WhatsApp par apna pasandeeda mobile aur plan confirm karein.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="panel">
+        <h3>Call / WhatsApp</h3>
+        <p>WhatsApp par rabta karein — number jald add hoga. Filhal neeche diye gaye buttons se rabta karein.</p>
+        <div class="hero-actions" style="margin:18px 0 0">
+          <!-- PLACEHOLDER NUMBER - replace with shop's real WhatsApp number -->
+          <a class="btn btn-blue" href="tel:+923000000000">📞 Call Karein</a>
+          <a class="btn btn-wa" href="https://wa.me/923000000000?text=Assalam-o-Alaikum,%20mujhe%20installment%20par%20mobile%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Shop ki maloomat</h3>
+        <ul>
+          <li><span>Installments</span><b>12 mah tak asaan qistain</b></li>
+          <li><span>Brands</span><b>Tecno · Infinix · Samsung · Vivo · Redmi · iPhone</b></li>
+          <li><span>Warranty</span><b>Original / official</b></li>
+          <li><span>Exchange</span><b>Purana mobile exchange hota hai</b></li>
+        </ul>
+        <p class="small" style="margin-top:12px">Sample maloomat — tafseel shop par confirm karein.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="kicker">Der Kis Baat Ki?</div>
+    <h2>Ab har mobile asaan qiston par!</h2>
+    <p>Ek call ya WhatsApp message par apna mobile aur installment plan confirm karein.</p>
+    <div class="hero-actions" style="justify-content:center;margin-bottom:0">
+      <!-- PLACEHOLDER NUMBER - replace with shop's real WhatsApp number -->
+      <a class="btn btn-blue" href="tel:+923000000000">📞 Call Karein</a>
+      <a class="btn btn-wa" href="https://wa.me/923000000000?text=Assalam-o-Alaikum,%20mujhe%20installment%20par%20mobile%20chahiye" target="_blank" rel="noopener">WhatsApp Karein</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--cream)">Ayaan Mobile Shop</b><br>Mobile phones on easy installments — tamam brands, original warranty</div>
+    <div>Demo website — prepared as a sample</div>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <!-- PLACEHOLDER NUMBER - replace with shop's real WhatsApp number -->
+  <a class="btn btn-blue" href="tel:+923000000000">📞 Call</a>
+  <a class="btn btn-wa" href="https://wa.me/923000000000?text=Assalam-o-Alaikum,%20mujhe%20installment%20par%20mobile%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
