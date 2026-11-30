@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rajbari Kitchen & Rosh Sweets — Bangladeshi Restaurant & Sweets | Small Heath, Birmingham</title>
+<meta name="description" content="Demo website for Rajbari Kitchen & Rosh Sweets, Small Heath, Birmingham. Mishti, roshomalai, gulab jamun, doi, biryani, bhuna and fish curries. 100% halal. Call +44 121 773 3337.">
+<style>
+:root{
+  --bg:#081414; --bg2:#0814142; --card:#102626; --card2:#1026262;
+  --gold:#1f9e93; --gold2:#1f9e932; --cream:#f4efe0; --muted:#bfd4cd;
+  --line:rgba(233,201,121,.32); --green:#25d366;
+  --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.topbar{background:#070605;color:var(--muted);font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+.topbar strong{color:var(--gold2)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(10,10,8,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#ffffff55,var(--gold) 55%,#00000055);color:#141005;font-weight:900;font-size:1.25rem;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.logo b{font-size:1.22rem;letter-spacing:.02em;line-height:1}
+.logo span{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-weight:650;font-size:.95rem}
+.links a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c1404;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.btn-wa{background:var(--green);color:#06150b}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:9px 12px;font-size:1.1rem}
+.hero{position:relative;overflow:hidden;background:#090706}
+.hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?q=80&w=1200&auto=format&fit=crop') center/cover;opacity:.42;transform:scale(1.03)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,4,.96) 0%,rgba(7,5,4,.82) 48%,rgba(7,5,4,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 34%)}
+.hero .wrap{position:relative;z-index:2;padding:92px 0 84px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.72fr);gap:46px;align-items:end}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--gold2);border:1px solid var(--line);background:rgba(0,0,0,.32);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#69d97b;box-shadow:0 0 0 5px rgba(105,217,123,.15)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.08;margin:0}
+h1{font-size:clamp(3rem,8vw,6.2rem);letter-spacing:-.035em;margin:20px 0 18px}
+h1 em{color:var(--gold2);font-style:normal}
+.lede{font-size:clamp(1.05rem,2vw,1.28rem);color:#f0e8d8;max-width:650px;margin:0 0 28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px}
+.trust{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 12px;font-weight:750;font-size:.9rem;color:#fff}
+.pill.gold{border-color:var(--line);color:var(--gold2);background:rgba(255,255,255,.08)}
+.hero-card{background:rgba(20,15,10,.85);border:1px solid var(--line);border-radius:28px;padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.hero-card img{height:245px;width:100%;object-fit:cover;border-radius:19px;background:#332619}
+.hero-card .card-body{padding:16px 4px 4px}
+.hero-card h3{font-size:1.45rem;margin-bottom:6px}
+.hero-card p{margin:0;color:var(--muted)}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px;border-top:1px dashed var(--line);padding-top:13px}
+.price{font-size:1.45rem;color:var(--gold2);font-weight:900}
+.small{font-size:.86rem;color:var(--muted)}
+section{padding:78px 0}
+.section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:30px}
+.kicker{color:var(--gold2);letter-spacing:.16em;text-transform:uppercase;font-weight:900;font-size:.78rem;margin-bottom:9px}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.025em}
+.section-head p{max-width:520px;color:var(--muted);margin:0}
+.about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.about img{border-radius:28px;height:430px;width:100%;object-fit:cover;box-shadow:var(--shadow);background:#2d2115}
+.about-copy p{color:var(--muted);font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.stat{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:1.45rem;color:var(--gold2);line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+.menu-section{background:#0a0806}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--cream);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
+.tab.active,.tab:hover{background:var(--gold);color:#1c1404}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dish{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:24px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.dish img{height:180px;width:100%;object-fit:cover;background:#332619}
+.dish .body{padding:19px}
+.tag{display:inline-block;color:#171006;background:var(--gold2);font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 8px;margin-bottom:10px}
+.dish h3{font-size:1.28rem;margin-bottom:7px}
+.dish p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.dish-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:13px}
+.dish-foot b{color:var(--gold2);font-size:1.15rem}
+.dish-foot span{color:var(--muted);font-size:.83rem}
+.menu-list{margin-top:30px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:24px;padding:8px 24px}
+.menu-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.13)}
+.menu-row:last-child{border-bottom:0}
+.menu-row b{font-size:1.02rem}
+.menu-row p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.menu-row .amt{color:var(--gold2);font-weight:900;white-space:nowrap;text-align:right}
+.menu-row .amt small{display:block;color:var(--muted);font-weight:600;font-size:.75rem}
+.note{color:#a9977d;font-size:.86rem;margin-top:14px}
+.visit{background:linear-gradient(135deg,var(--bg2),var(--bg) 58%)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:28px}
+.panel h3{font-size:1.55rem;margin-bottom:14px}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.panel li:last-child{border:0}
+.address{font-size:1.15rem;color:var(--cream)!important;line-height:1.55}
+.cta{background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.14),transparent 32%),linear-gradient(135deg,var(--card2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cta p{color:var(--muted);max-width:620px;margin:14px auto 26px}
+footer{padding:34px 0 96px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.07);padding-top:24px}
+.sticky-call{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none;gap:10px}
+.sticky-call a{flex:1;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:940px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:64px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.visit-grid{grid-template-columns:1fr}
+  .section-head{display:block}.section-head p{margin-top:12px}
+}
+@media(max-width:640px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .links{position:absolute;top:76px;left:14px;right:14px;display:none;flex-direction:column;align-items:stretch;background:#17120d;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+  .links.open{display:flex}.links a,.links .btn{width:100%}
+  .menu-btn{display:block}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .hero-card img{height:210px}
+  section{padding:56px 0}
+  .sticky-call{display:flex}
+  .nav .btn-gold{display:none}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><strong>100% Halal</strong> · Bangladeshi kitchen & traditional sweets on Coventry Road</span><span>Open 7 days · 11:00 AM – 11:00 PM</span></div></div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Rajbari Kitchen & Rosh Sweets home">
+      <span class="mark">R</span>
+      <span><b>Rajbari Kitchen</b><span>Bangladeshi Restaurant & Sweets · Birmingham</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a><a href="#menu">Menu</a><a href="#visit">Visit Us</a>
+      <a class="btn btn-ghost" href="https://wa.me/441217733337" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-gold" href="tel:+441217733337">Call Now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Small Heath · Birmingham</span>
+        <h1><em>Rajbari Kitchen</em> &amp; Rosh Sweets — a taste of Bangladesh.</h1>
+        <p class="lede">Mishti, roshomalai, gulab jamun and doi from the sweet counter; biryani, bhuna and river-fish curries from the kitchen. Two traditions, one shop, on Coventry Road. 100% halal.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="tel:+441217733337">☎ Call +44 121 773 3337</a>
+          <a class="btn btn-wa" href="https://wa.me/441217733337" target="_blank" rel="noopener">Order on WhatsApp</a>
+          <a class="btn btn-ghost" href="#menu">View Menu</a>
+        </div>
+        <div class="trust">
+          <span class="pill gold">✓ 100% Halal</span>
+          <span class="pill">Traditional Mishti</span>
+          <span class="pill">Fish Curries</span>
+          <span class="pill">Biryani & Bhuna</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Featured item">
+        <img src="https://images.unsplash.com/photo-1601303516361-9f8e2b0a1e1c?q=80&w=1200&auto=format&fit=crop" alt="Roshomalai (per box)">
+        <div class="card-body">
+          <span class="tag">From the Sweet Counter</span>
+          <h3>Roshomalai (per box)</h3>
+          <p>Soft chhena discs soaked in sweet, creamy milk — the sweet Rajbari is known for, boxed fresh daily.</p>
+          <div class="price-row"><span class="price">£7.95</span><span class="small">Sample price · Sample price · per box</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=1200&auto=format&fit=crop" alt="Tea served with traditional sweets"></div>
+      <div class="about-copy reveal">
+        <div class="kicker">About Rajbari Kitchen</div>
+        <h2>A sweet shop and a kitchen, side by side</h2>
+        <p>Rajbari Kitchen & Rosh Sweets brings Small Heath the flavours of Bangladesh: syrup-soaked mishti made the traditional way, and a kitchen turning out bhuna, biryani and fish curries with mustard, chilli and lime.</p>
+        <p>Pick up a box of gulab jamun for the family, order doi for a celebration, or sit down to a full meal — sweets by the kilo and curries by the plate, all under one roof.</p>
+        <div class="stats">
+          <div class="stat"><b>100%</b><span>Halal food</span></div>
+          <div class="stat"><b>Daily</b><span>Sweets made fresh</span></div>
+          <div class="stat"><b>B10 0UN</b><span>Small Heath, Birmingham</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker">Menu Highlights</div><h2>From the kitchen & the sweet counter</h2></div>
+        <p>Curries from the kitchen, mishti from the counter — Rajbari does both. Prices below are sample prices for this demo.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="sweets">Sweets</button>
+        <button class="tab" data-filter="rice">Biryani</button>
+        <button class="tab" data-filter="curry">Bhuna & Curry</button>
+        <button class="tab" data-filter="fish">Fish Curries</button>
+      </div>
+      <div class="cards">
+        <article class="dish reveal" data-cat="sweets">
+          <img src="https://images.unsplash.com/photo-1601303516361-9f8e2b0a1e1c?q=80&w=1200&auto=format&fit=crop" alt="Gulab Jamun (per box)">
+          <div class="body"><span class="tag">Sweets</span><h3>Gulab Jamun (per box)</h3><p>Warm, syrup-soaked jamun — soft, sweet and made fresh through the day.</p><div class="dish-foot"><b>£5.95</b><span>Sample price</span></div></div>
+        </article>
+        <article class="dish reveal" data-cat="rice">
+          <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=1200&auto=format&fit=crop" alt="Chicken Biryani">
+          <div class="body"><span class="tag">Biryani</span><h3>Chicken Biryani</h3><p>Layered basmati with tender chicken, whole spices, raita and salad.</p><div class="dish-foot"><b>£8.95</b><span>Sample price</span></div></div>
+        </article>
+        <article class="dish reveal" data-cat="curry">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=1200&auto=format&fit=crop" alt="Lamb Bhuna">
+          <div class="body"><span class="tag">Bhuna</span><h3>Lamb Bhuna</h3><p>Slow bhuna with onion, tomato and green chilli — rich, dry and full of flavour.</p><div class="dish-foot"><b>£12.95</b><span>Sample price</span></div></div>
+        </article>
+        <article class="dish reveal" data-cat="fish">
+          <img src="https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?q=80&w=1200&auto=format&fit=crop" alt="Rui Fish Curry">
+          <div class="body"><span class="tag">Fish Curry</span><h3>Rui Fish Curry</h3><p>Classic Bangladeshi river-fish curry with mustard, tomato and fresh coriander.</p><div class="dish-foot"><b>£13.95</b><span>Sample price</span></div></div>
+        </article>
+      </div>
+
+      <div class="menu-list reveal" aria-label="More sample menu items">
+        <div class="menu-row"><div><b>Mishti Doi (per pot)</b><p>Thick, caramel-topped sweet yoghurt set in a clay pot.</p></div><span class="amt">£4.50<small>Sample price</small></span></div>
+        <div class="menu-row"><div><b>Beef Bhuna</b><p>Slow-cooked beef bhuna with warm whole spices.</p></div><span class="amt">£12.50<small>Sample price</small></span></div>
+        <div class="menu-row"><div><b>Vegetable Bhuna (V)</b><p>Seasonal vegetables in a rich bhuna masala.</p></div><span class="amt">£8.95<small>Sample price</small></span></div>
+        <div class="menu-row"><div><b>Mixed Sweets Box (1kg)</b><p>A celebration box of mishti, jamun and roshomalai.</p></div><span class="amt">£14.95<small>Sample price</small></span></div>
+      </div>
+      <p class="note">Sample menu and prices shown for demonstration. Final menu, prices and photos can be updated with the business's real items.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">Visit Us</div><h2>Find us in Small Heath</h2></div><p>Pop in for sweets by the box or a full meal, or call ahead for party and celebration orders.</p></div>
+      <div class="visit-grid">
+        <div class="panel reveal">
+          <h3>Opening Hours</h3>
+          <ul>
+            <li><span>Monday – Thursday</span><b>11:00 AM – 11:00 PM</b></li>
+            <li><span>Friday – Saturday</span><b>11:00 AM – 11:30 PM</b></li>
+            <li><span>Sunday</span><b>11:00 AM – 11:00 PM</b></li>
+          </ul>
+          <p style="margin-bottom:0">Sample hours shown for this demo — please call to confirm before visiting.</p>
+        </div>
+        <div class="panel reveal">
+          <h3>Location &amp; Contact</h3>
+          <p class="address">Rajbari Kitchen &amp; Rosh Sweets<br>528 Coventry Road<br>Small Heath, Birmingham<br>B10 0UN</p>
+          <p>Phone / WhatsApp: <a href="tel:+441217733337"><strong>+44 121 773 3337</strong></a></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+            <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Rajbari+Kitchen+528+Coventry+Road+Birmingham+B10+0UN" target="_blank" rel="noopener">Get Directions</a>
+            <a class="btn btn-ghost" href="https://wa.me/441217733337" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="kicker">Hungry — or sweet-toothed?</div>
+      <h2>Call now to order</h2>
+      <p>Biryani, bhuna and fish curries from the kitchen; mishti, roshomalai and doi from the sweet counter.</p>
+      <a class="btn btn-gold" href="tel:+441217733337">☎ +44 121 773 3337</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong style="color:var(--cream)">Rajbari Kitchen & Rosh Sweets</strong> · 528 Coventry Road, Small Heath, Birmingham B10 0UN · +44 121 773 3337</span>
+    <span>Demo website — prepared as a sample</span>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="btn btn-gold" href="tel:+441217733337">☎ Call</a>
+  <a class="btn btn-wa" href="https://wa.me/441217733337" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const tabs=document.querySelectorAll('.tab');
+const dishes=document.querySelectorAll('.dish');
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+  tabs.forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const f=tab.dataset.filter;
+  dishes.forEach(d=>{ d.style.display=(f==='all'||d.dataset.cat===f)?'block':'none'; });
+}));
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
