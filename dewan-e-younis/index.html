@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dewan-e-Younis Restaurant & Hotel — Dadyal | Menu, Rooms & Booking</title>
+<meta name="description" content="Demo website for Dewan-e-Younis Restaurant & Hotel, Main Dadyal Road, Dadyal, Mirpur (AJK). Rated 4.9 stars. Call 0312-2004444.">
+<style>
+:root{
+  --bg:#0d0b09; --bg2:#15110d; --card:#1c1712; --card2:#241c14;
+  --gold:#d4a24e; --gold2:#f0c979; --cream:#f7ead2; --muted:#cdbfa9;
+  --line:rgba(212,162,78,.28); --green:#25d366;
+  --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+a{color:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.topbar{background:#070605;color:var(--muted);font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+.topbar strong{color:var(--gold2)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(13,11,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,162,78,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#ffe1a0,var(--gold) 55%,#8a5d1d);color:#1a1206;font-weight:900;font-size:1.25rem;box-shadow:0 10px 25px rgba(212,162,78,.25)}
+.logo b{font-size:1.22rem;letter-spacing:.02em;line-height:1}
+.logo span{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-weight:650;font-size:.95rem}
+.links a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#211503;box-shadow:0 12px 30px rgba(212,162,78,.25)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.btn-wa{background:var(--green);color:#06150b}
+.hero{position:relative;overflow:hidden;background:#090706}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(212,162,78,.35),transparent 45%),radial-gradient(circle at 10% 90%,rgba(179,64,42,.22),transparent 40%),linear-gradient(140deg,#241708,#0d0b09 60%);transform:scale(1.03)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 34%)}
+.hero .wrap{position:relative;z-index:2;padding:92px 0 84px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.72fr);gap:46px;align-items:end}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--gold2);border:1px solid var(--line);background:rgba(0,0,0,.32);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#69d97b;box-shadow:0 0 0 5px rgba(105,217,123,.15)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2.7rem,7vw,5.2rem);letter-spacing:-.035em;margin:20px 0 18px}
+h1 em{color:var(--gold2);font-style:normal}
+.lede{font-size:clamp(1.05rem,2vw,1.28rem);color:#eadfc9;max-width:650px;margin:0 0 28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px}
+.trust{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 12px;font-weight:750;font-size:.9rem;color:#fff}
+.pill.gold{border-color:var(--line);color:var(--gold2);background:rgba(212,162,78,.12)}
+.hero-card{background:rgba(20,15,10,.88);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+.hero-card h3{font-size:1.45rem;margin-bottom:6px}
+.hero-card p{margin:0;color:var(--muted)}
+.stars{color:var(--gold2);font-size:1.6rem;letter-spacing:.12em;line-height:1}
+.rating-num{font-size:2.6rem;font-weight:900;color:var(--gold2);line-height:1}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px;border-top:1px dashed rgba(212,162,78,.35);padding-top:13px}
+.price{font-size:1.45rem;color:var(--gold2);font-weight:900}
+.small{font-size:.86rem;color:var(--muted)}
+section{padding:78px 0}
+.section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:30px}
+.kicker{color:var(--gold2);letter-spacing:.16em;text-transform:uppercase;font-weight:900;font-size:.78rem;margin-bottom:9px}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.025em}
+.section-head p{max-width:520px;color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dish{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:24px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.dish .body{padding:22px}
+.tag{display:inline-block;color:#171006;background:var(--gold2);font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 8px;margin-bottom:10px}
+.dish h3{font-size:1.28rem;margin-bottom:7px}
+.dish p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.dish-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:13px}
+.dish-foot b{color:var(--gold2);font-size:1.15rem}
+.dish-foot span{color:var(--muted);font-size:.83rem}
+.menu-section{background:#0a0806}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.menu-list{background:rgba(255,255,255,.03);border:1px solid rgba(212,162,78,.18);border-radius:24px;padding:10px 24px 18px}
+.menu-list h3{font-size:1.35rem;color:var(--gold2);padding:14px 0 4px}
+.menu-row{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.13)}
+.menu-row:last-child{border-bottom:0}
+.menu-row b{font-size:1.02rem}
+.menu-row p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.menu-row .amt{color:var(--gold2);font-weight:900;white-space:nowrap}
+.note{color:#a9977d;font-size:.86rem;margin-top:14px}
+.rooms{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.room-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.room{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:26px;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.room h3{font-size:1.4rem;margin-bottom:8px}
+.room p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.room ul{list-style:none;padding:0;margin:0 0 16px;color:var(--muted);font-size:.93rem}
+.room li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.room li:last-child{border:0}
+.visit{background:linear-gradient(135deg,#171008,#0d0b09 58%)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:28px}
+.panel h3{font-size:1.55rem;margin-bottom:14px}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.panel li:last-child{border:0}
+.address{font-size:1.15rem;color:var(--cream)!important;line-height:1.55}
+.cta{background:radial-gradient(circle at 20% 20%,rgba(212,162,78,.28),transparent 32%),linear-gradient(135deg,#241708,#120d08);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cta p{color:var(--muted);max-width:620px;margin:14px auto 26px}
+footer{padding:34px 0 110px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.07);padding-top:24px}
+.sticky-call{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none;gap:10px}
+.sticky-call a{flex:1;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+@media(max-width:940px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:64px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .menu-grid,.visit-grid,.room-cards{grid-template-columns:1fr}
+  .section-head{display:block}.section-head p{margin-top:12px}
+}
+@media(max-width:640px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .links{display:none}
+  .cards{grid-template-columns:1fr}
+  section{padding:56px 0}
+  .sticky-call{display:flex}
+  .nav .btn-gold{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div>Main Dadyal Road, Dadyal, Mirpur (AJK)</div>
+    <div>Call / WhatsApp: <strong>0312-2004444</strong></div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <span class="mark">D</span>
+      <span><b>Dewan-e-Younis</b><span>Restaurant &amp; Hotel</span></span>
+    </a>
+    <nav class="links">
+      <a href="#specialities">Specialities</a>
+      <a href="#menu">Menu</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#visit">Visit Us</a>
+      <a class="btn btn-gold" href="tel:+923122004444">Call Now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Restaurant &amp; Hotel — Dadyal</span>
+      <h1>Dewan-e-Younis <em>Restaurant &amp; Hotel</em></h1>
+      <p class="lede">Dadyal's favourite table — sizzling karahis, smoky BBQ and fresh tandoor, with comfortable hotel rooms upstairs for travellers on the Mirpur road.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="tel:+923122004444">📞 Call 0312-2004444</a>
+        <a class="btn btn-wa" href="https://wa.me/923122004444?text=Assalam-o-Alaikum,%20I%20want%20to%20order%20/%20book%20at%20Dewan-e-Younis" target="_blank" rel="noopener">WhatsApp Us</a>
+        <a class="btn btn-ghost" href="#menu">See Menu</a>
+      </div>
+      <div class="trust">
+        <span class="pill gold">★ 4.9 on Google</span>
+        <span class="pill">103 Google reviews</span>
+        <span class="pill">Family seating</span>
+        <span class="pill">Rooms available</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="stars">★★★★★</div>
+      <div class="rating-num">4.9</div>
+      <h3>Rated by our guests</h3>
+      <p>103 reviews on Google Maps — one of the highest-rated restaurants in Dadyal.</p>
+      <div class="price-row">
+        <span class="small">Today's favourite<br><b style="color:var(--cream)">Chicken Karahi (Half)</b></span>
+        <span class="price">Rs 950</span>
+      </div>
+      <p class="small" style="margin-top:10px">Sample price — please confirm when ordering.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="specialities">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">House Specialities</div>
+        <h2>The dishes Dadyal talks about</h2>
+      </div>
+      <p>Cooked fresh on order, served straight from the karahi to your table.</p>
+    </div>
+    <div class="cards">
+      <article class="dish"><div class="body">
+        <span class="tag">Most Loved</span>
+        <h3>Chicken Karahi</h3>
+        <p>Desi-style tomato karahi with green chillies, ginger and fresh coriander.</p>
+        <div class="dish-foot"><b>Rs 950</b><span>Half · sample</span></div>
+      </div></article>
+      <article class="dish"><div class="body">
+        <span class="tag">Smoky</span>
+        <h3>BBQ Platter</h3>
+        <p>Tikka, malai boti and seekh kabab off the coals — made for sharing.</p>
+        <div class="dish-foot"><b>Rs 1,850</b><span>Serves 3–4 · sample</span></div>
+      </div></article>
+      <article class="dish"><div class="body">
+        <span class="tag">Classic</span>
+        <h3>Chicken Biryani</h3>
+        <p>Layered masala rice with raita and salad — the lunch-hour favourite.</p>
+        <div class="dish-foot"><b>Rs 320</b><span>Per plate · sample</span></div>
+      </div></article>
+      <article class="dish"><div class="body">
+        <span class="tag">Premium</span>
+        <h3>Mutton Karahi</h3>
+        <p>Tender mutton cooked in its own juices with black pepper and ghee.</p>
+        <div class="dish-foot"><b>Rs 1,650</b><span>Half · sample</span></div>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Full Menu</div>
+        <h2>Menu &amp; sample prices</h2>
+      </div>
+      <p>Prices below are samples for this demo — please confirm the latest rates on call or WhatsApp.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-list">
+        <h3>BBQ &amp; Grill</h3>
+        <div class="menu-row"><div><b>Chicken Tikka</b><p>Char-grilled leg quarter, house spices</p></div><span class="amt">Rs 380</span></div>
+        <div class="menu-row"><div><b>Chicken Malai Boti</b><p>Creamy, mild and smoky</p></div><span class="amt">Rs 550</span></div>
+        <div class="menu-row"><div><b>Seekh Kabab (4 pcs)</b><p>Hand-minced beef, green chilli</p></div><span class="amt">Rs 480</span></div>
+        <div class="menu-row"><div><b>BBQ Platter</b><p>Tikka, boti and kabab — serves 3–4</p></div><span class="amt">Rs 1,850</span></div>
+      </div>
+      <div class="menu-list">
+        <h3>Karahi &amp; Handi</h3>
+        <div class="menu-row"><div><b>Chicken Karahi (Half)</b><p>Tomato, ginger, green chilli</p></div><span class="amt">Rs 950</span></div>
+        <div class="menu-row"><div><b>Chicken White Karahi (Half)</b><p>Yogurt and black pepper</p></div><span class="amt">Rs 1,050</span></div>
+        <div class="menu-row"><div><b>Mutton Karahi (Half)</b><p>Cooked in ghee, desi style</p></div><span class="amt">Rs 1,650</span></div>
+        <div class="menu-row"><div><b>Chicken Handi</b><p>Rich tomato-cream handi</p></div><span class="amt">Rs 890</span></div>
+      </div>
+      <div class="menu-list">
+        <h3>Rice &amp; Biryani</h3>
+        <div class="menu-row"><div><b>Chicken Biryani</b><p>With raita and salad</p></div><span class="amt">Rs 320</span></div>
+        <div class="menu-row"><div><b>Beef Pulao</b><p>Yakhni rice, whole spices</p></div><span class="amt">Rs 380</span></div>
+        <div class="menu-row"><div><b>Vegetable Fried Rice</b><p>Wok-tossed, light soy</p></div><span class="amt">Rs 450</span></div>
+        <div class="menu-row"><div><b>Plain Rice</b><p>Steamed basmati</p></div><span class="amt">Rs 180</span></div>
+      </div>
+      <div class="menu-list">
+        <h3>Breads, Drinks &amp; Dessert</h3>
+        <div class="menu-row"><div><b>Roghni Naan</b><p>Sesame-topped tandoori naan</p></div><span class="amt">Rs 80</span></div>
+        <div class="menu-row"><div><b>Tandoori Roti</b><p>Fresh from the tandoor</p></div><span class="amt">Rs 30</span></div>
+        <div class="menu-row"><div><b>Fresh Salad &amp; Raita</b><p>Garden salad with mint raita</p></div><span class="amt">Rs 150</span></div>
+        <div class="menu-row"><div><b>Soft Drink / Water</b><p>Chilled, per serving</p></div><span class="amt">Rs 80</span></div>
+        <div class="menu-row"><div><b>Kheer / Gulab Jamun</b><p>Traditional sweet finish</p></div><span class="amt">Rs 180</span></div>
+      </div>
+    </div>
+    <p class="note">All prices are sample prices for this demo website and may change — please confirm when you order.</p>
+  </div>
+</section>
+
+<section class="rooms" id="rooms">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Hotel &amp; Rooms</div>
+        <h2>Stay the night</h2>
+      </div>
+      <p>Clean, comfortable rooms above the restaurant — ideal for travellers and families visiting Dadyal.</p>
+    </div>
+    <div class="room-cards">
+      <article class="room">
+        <span class="tag">Standard</span>
+        <h3>Standard Room</h3>
+        <p>For solo travellers and couples passing through.</p>
+        <ul><li>Double bed</li><li>Attached bath</li><li>Fan &amp; TV</li></ul>
+        <div class="dish-foot"><b>Rs 4,500</b><span>per night · sample</span></div>
+      </article>
+      <article class="room">
+        <span class="tag">Popular</span>
+        <h3>Deluxe Room</h3>
+        <p>More space, more comfort — our most booked room.</p>
+        <ul><li>King bed</li><li>Attached bath, hot water</li><li>AC &amp; TV</li></ul>
+        <div class="dish-foot"><b>Rs 6,500</b><span>per night · sample</span></div>
+      </article>
+      <article class="room">
+        <span class="tag">Family</span>
+        <h3>Family Suite</h3>
+        <p>Room for the whole family on wedding and event nights.</p>
+        <ul><li>Two rooms / 4+ guests</li><li>Attached baths</li><li>AC, TV &amp; seating area</li></ul>
+        <div class="dish-foot"><b>Rs 9,500</b><span>per night · sample</span></div>
+      </article>
+    </div>
+    <p class="note">Room rates are sample rates for this demo — please confirm availability and rates on call or WhatsApp.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Visit Us</div>
+        <h2>Find us on Main Dadyal Road</h2>
+      </div>
+      <p>Walk in for a meal, or call ahead for family seating and room bookings.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="panel">
+        <h3>Address &amp; contact</h3>
+        <p class="address">Dewan-e-Younis Restaurant &amp; Hotel<br>Main Dadyal Road, Dadyal,<br>Mirpur, Azad Kashmir</p>
+        <p>Phone / WhatsApp:<br><b style="color:var(--gold2);font-size:1.2rem">0312-2004444</b></p>
+        <div class="hero-actions" style="margin:18px 0 0">
+          <a class="btn btn-gold" href="tel:+923122004444">📞 Call Now</a>
+          <a class="btn btn-wa" href="https://wa.me/923122004444?text=Assalam-o-Alaikum,%20I%20want%20to%20order%20/%20book%20at%20Dewan-e-Younis" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Opening hours</h3>
+        <ul>
+          <li><span>Restaurant — Mon to Sun</span><b>11:00 AM – 11:00 PM</b></li>
+          <li><span>Hotel reception</span><b>24 hours</b></li>
+          <li><span>Room check-in</span><b>From 12:00 PM</b></li>
+          <li><span>Room check-out</span><b>By 11:00 AM</b></li>
+        </ul>
+        <p class="small" style="margin-top:12px">Sample timings — please confirm on call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="kicker">Hungry? Travelling?</div>
+    <h2>One tap and we will take care of the rest</h2>
+    <p>Order your food or book your room on a quick call or WhatsApp message.</p>
+    <div class="hero-actions" style="justify-content:center;margin-bottom:0">
+      <a class="btn btn-gold" href="tel:+923122004444">📞 0312-2004444</a>
+      <a class="btn btn-wa" href="https://wa.me/923122004444?text=Assalam-o-Alaikum,%20I%20want%20to%20order%20/%20book%20at%20Dewan-e-Younis" target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--cream)">Dewan-e-Younis Restaurant &amp; Hotel</b><br>Main Dadyal Road, Dadyal, Mirpur (AJK) · 0312-2004444</div>
+    <div>Demo website — prepared as a sample</div>
+  </div>
+</footer>
+
+<div class="sticky-call">
+  <a class="btn btn-gold" href="tel:+923122004444">📞 Call</a>
+  <a class="btn btn-wa" href="https://wa.me/923122004444?text=Assalam-o-Alaikum,%20I%20want%20to%20order%20/%20book%20at%20Dewan-e-Younis" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+
+</body>
+</html>
