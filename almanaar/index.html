@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almanaar Islamic Store — Islamic Store — Abayas, Books &amp; Perfumes | Small Heath, Birmingham</title>
+<meta name="description" content="Demo website for Almanaar Islamic Store, Small Heath · Birmingham. What you&#x27;ll find — Abayas &amp; Modest Fashion, Islamic Books, Perfumes &amp; Attars, Hajj &amp; Umrah Essentials.">
+<style>
+:root{
+  --bg:#0d0b09; --bg2:#171310; --card:#1c1712; --card2:#241c14;
+  --gold:#c9a227; --gold2:#ecd27a; --cream:#f5efdc; --muted:#cfc49e;
+  --line:rgba(201,162,39,.30); --green:#25d366;
+  --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.6}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:0 auto}
+.topbar{background:#070605;color:var(--muted);font-size:.86rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+.topbar strong{color:var(--gold2)}
+header.site{position:sticky;top:0;z-index:50;background:rgba(10,8,6,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,var(--gold2),var(--gold) 55%,#5e4c0d);color:#1a1206;font-weight:900;font-size:1.25rem;box-shadow:0 10px 25px rgba(0,0,0,.30)}
+.logo b{font-size:1.22rem;letter-spacing:.02em;line-height:1}
+.logo span{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;color:var(--muted);font-weight:650;font-size:.95rem}
+.links a:hover{color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none;border:1px solid transparent;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#211503;box-shadow:0 12px 30px rgba(0,0,0,.30)}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.btn-wa{background:var(--green);color:#06150b}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:9px 12px;font-size:1.1rem}
+.hero{position:relative;overflow:hidden;background:#090706}
+.hero::before{content:"";position:absolute;inset:0;background:var(--heroimg) center/cover;opacity:.42;transform:scale(1.03)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,5,4,.96) 0%,rgba(7,5,4,.82) 48%,rgba(7,5,4,.28) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 34%)}
+.hero .wrap{position:relative;z-index:2;padding:92px 0 84px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.72fr);gap:46px;align-items:end}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--gold2);border:1px solid var(--line);background:rgba(0,0,0,.32);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:#69d97b;box-shadow:0 0 0 5px rgba(105,217,123,.15)}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;line-height:1.08;margin:0}
+h1{font-size:clamp(2.6rem,7vw,5.4rem);letter-spacing:-.035em;margin:20px 0 18px}
+h1 em{color:var(--gold2);font-style:normal}
+.lede{font-size:clamp(1.05rem,2vw,1.28rem);color:#f5efdc;max-width:650px;margin:0 0 28px}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-bottom:30px}
+.trust{display:flex;gap:10px;flex-wrap:wrap}
+.pill{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);border-radius:999px;padding:8px 12px;font-weight:750;font-size:.9rem;color:#fff}
+.pill.gold{border-color:var(--line);color:var(--gold2);background:rgba(255,255,255,.08)}
+.hero-card{background:rgba(20,15,10,.82);border:1px solid var(--line);border-radius:28px;padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.hero-card img{height:245px;width:100%;object-fit:cover;border-radius:19px;background:#332619}
+.hero-card .card-body{padding:16px 4px 4px}
+.hero-card h3{font-size:1.45rem;margin-bottom:6px}
+.hero-card p{margin:0;color:var(--muted)}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:15px;border-top:1px dashed var(--line);padding-top:13px}
+.price{font-size:1.45rem;color:var(--gold2);font-weight:900}
+.small{font-size:.86rem;color:var(--muted)}
+section{padding:78px 0}
+.section-head{display:flex;justify-content:space-between;gap:28px;align-items:end;margin-bottom:30px}
+.kicker{color:var(--gold2);letter-spacing:.16em;text-transform:uppercase;font-weight:900;font-size:.78rem;margin-bottom:9px}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.025em}
+.section-head p{max-width:520px;color:var(--muted);margin:0}
+.about{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.about img{border-radius:28px;height:430px;width:100%;object-fit:cover;box-shadow:var(--shadow);background:#2d2115}
+.about-copy p{color:var(--muted);font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.stat{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:18px}
+.stat b{display:block;font-size:1.45rem;color:var(--gold2);line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+.menu-section{background:var(--bg2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dish{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(255,255,255,.07);border-radius:24px;overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.dish img{height:180px;width:100%;object-fit:cover;background:#332619}
+.dish .body{padding:19px}
+.tag{display:inline-block;color:#171006;background:var(--gold2);font-size:.72rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 8px;margin-bottom:10px}
+.dish h3{font-size:1.28rem;margin-bottom:7px}
+.dish p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.dish-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.08);padding-top:13px}
+.dish-foot b{color:var(--gold2);font-size:1.15rem}
+.dish-foot span{color:var(--muted);font-size:.83rem}
+.menu-list{margin-top:30px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:24px;padding:8px 24px}
+.menu-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px dashed rgba(255,255,255,.13)}
+.menu-row:last-child{border-bottom:0}
+.menu-row b{font-size:1.02rem}
+.menu-row p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.menu-row .amt{color:var(--gold2);font-weight:900;white-space:nowrap}
+.menu-row .amt small{color:var(--muted);font-weight:600}
+.note{color:var(--muted);font-size:.86rem;margin-top:14px}
+.visit{background:linear-gradient(135deg,var(--bg2),var(--bg) 58%)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:28px}
+.panel h3{font-size:1.55rem;margin-bottom:14px}
+.panel p,.panel li{color:var(--muted)}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.panel li:last-child{border:0}
+.address{font-size:1.15rem;color:var(--cream)!important;line-height:1.55}
+.cta{background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.10),transparent 32%),linear-gradient(135deg,var(--bg2),var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.cta p{color:var(--muted);max-width:620px;margin:14px auto 26px}
+footer{padding:34px 0 96px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.07);padding-top:24px}
+.sticky-call{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none;gap:10px}
+.sticky-call a{flex:1;box-shadow:0 16px 34px rgba(0,0,0,.35)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:940px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:64px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .about-grid,.visit-grid{grid-template-columns:1fr}
+  .section-head{display:block}.section-head p{margin-top:12px}
+}
+@media(max-width:640px){
+  .wrap{width:min(var(--max),calc(100% - 28px))}
+  .links{position:absolute;top:76px;left:14px;right:14px;display:none;flex-direction:column;align-items:stretch;background:#17120d;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+  .links.open{display:flex}.links a,.links .btn{width:100%}
+  .menu-btn{display:block}
+  .topbar .wrap{justify-content:center;text-align:center}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .hero-card img{height:210px}
+  section{padding:56px 0}
+  .sticky-call{display:flex}
+  .nav .btn-gold{display:none}
+}
+
+:root{--gold:#3fa37c;--gold2:#8fd4b6;--line:rgba(90,190,150,.30);}
+.hero::before{--heroimg:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop');background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop')}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><strong>Abayas, Thobes, Books &amp; Perfumes</strong></span><span>Small Heath · Birmingham</span></div></div>
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Almanaar Islamic Store home">
+      <span class="mark">A</span>
+      <span><b>Almanaar Islamic Store</b><span>Islamic Store · Small Heath</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#visit">Visit Us</a>
+      <a class="btn btn-ghost" href="https://wa.me/441216845004" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-gold" href="tel:+441216845004">Call Now</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Small Heath · Birmingham</span>
+        <h1>Everything for the <em>Islamic lifestyle.</em></h1>
+        <p class="lede">Almanaar Islamic Store on Coventry Road stocks abayas, thobes and hijabs, Islamic books, Arabic perfumes, Sunnah foods and Hajj &amp; Umrah essentials — a wide range of quality products in one store.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="tel:+441216845004">☎ Call +44 121 684 5004</a><a class="btn btn-wa" href="https://wa.me/441216845004" target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn btn-ghost" href="#services">View Services</a></div>
+        <div class="trust"><span class="pill gold">✓ Abayas &amp; Thobes</span><span class="pill">Islamic Books</span><span class="pill">Arabic Perfumes</span><span class="pill">Hajj &amp; Umrah Essentials</span></div>
+      </div>
+      <aside class="hero-card" aria-label="Featured">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200&auto=format&fit=crop" alt="Abayas &amp; Modest Fashion">
+        <div class="card-body">
+          <span class="tag">In Store</span>
+          <h3>Abayas &amp; Modest Fashion</h3>
+          <p>Abayas in plenty of designs and styles, quality thobes and jubbas, and hijabs in every style.</p>
+          <div class="price-row"><span class="price">from £25</span><span class="small">Sample price</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1200&auto=format&fit=crop" alt="Almanaar Islamic Store"></div>
+      <div class="about-copy reveal">
+        <div class="kicker">About Almanaar</div>
+        <h2>Small Heath&#x27;s Islamic superstore</h2>
+        <p>At 430 Coventry Road, Almanaar provides a wide range of high-quality products for an Islamic lifestyle — clothing, books, home décor, health and beauty, and one of the area&#x27;s biggest collections of Arabic perfumes and fragrances.</p>
+        <p>From Sunnah foods and herbs to Hajj &amp; Umrah essentials, it&#x27;s the store local families visit before Ramadan, Eid and every journey to the Haramain.</p>
+        <div class="stats"><div class="stat"><b>100s</b><span>Products in store</span></div><div class="stat"><b>6+</b><span>Departments under one roof</span></div><div class="stat"><b>B10 0UG</b><span>Small Heath, Birmingham</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="menu-section" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker">Departments</div><h2>What you&#x27;ll find</h2></div>
+        <p>Clothing, books, fragrance and more. Prices below are sample prices for this demo.</p>
+      </div>
+      <div class="cards"><article class="dish reveal"><img src="https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200&auto=format&fit=crop" alt="Abayas &amp; Modest Fashion"><div class="body"><span class="tag">Clothing</span><h3>Abayas &amp; Modest Fashion</h3><p>Abayas in plenty of designs, thobes, jubbas and hijabs in every style.</p><div class="dish-foot"><b>from £25</b><span>Sample price</span></div></div></article>
+<article class="dish reveal"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=1200&auto=format&fit=crop" alt="Islamic Books"><div class="body"><span class="tag">Books</span><h3>Islamic Books</h3><p>Qurans, literature and children&#x27;s books for every age.</p><div class="dish-foot"><b>from £4.99</b><span>Sample price</span></div></div></article>
+<article class="dish reveal"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="Perfumes &amp; Attars"><div class="body"><span class="tag">Perfumes</span><h3>Perfumes &amp; Attars</h3><p>A huge collection of Arabic perfumes, attars and oud.</p><div class="dish-foot"><b>from £9.99</b><span>Sample price</span></div></div></article>
+<article class="dish reveal"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1200&auto=format&fit=crop" alt="Hajj &amp; Umrah Essentials"><div class="body"><span class="tag">Essentials</span><h3>Hajj &amp; Umrah Essentials</h3><p>Ihram, prayer mats, dates, Sunnah foods and travel essentials.</p><div class="dish-foot"><b>In store</b><span>Sample price</span></div></div></article>
+</div>
+      <div class="menu-list reveal" aria-label="More sample prices"><div class="menu-row"><div><b>Abayas</b><p>New designs arriving regularly.</p></div><span class="amt">from £25 <small>· Sample</small></span></div>
+<div class="menu-row"><div><b>Thobes &amp; Jubbas</b><p>Quality fabrics, all sizes.</p></div><span class="amt">from £29.99 <small>· Sample</small></span></div>
+<div class="menu-row"><div><b>Arabic Perfumes</b><p>Attars and sprays, gift sets available.</p></div><span class="amt">from £9.99 <small>· Sample</small></span></div>
+<div class="menu-row"><div><b>Islamic Home Décor</b><p>Art, canvases and gifts.</p></div><span class="amt">from £12.99 <small>· Sample</small></span></div>
+</div>
+      <p class="note">Sample prices shown for demonstration. Final prices and photos can be updated with the business's real details.</p>
+    </div>
+  </section>
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">Visit Us</div><h2>Find us on Coventry Road</h2></div><p>Visit the store to browse the full range, or call and WhatsApp us to check stock.</p></div>
+      <div class="visit-grid">
+        <div class="panel reveal">
+          <h3>Opening Hours</h3>
+          <ul><li><span>Monday – Saturday</span><b>10:00 AM – 7:00 PM</b></li><li><span>Sunday</span><b>11:00 AM – 5:00 PM</b></li></ul>
+          <p style="margin-bottom:0">Sample hours shown for this demo — please call to confirm before visiting.</p>
+        </div>
+        <div class="panel reveal">
+          <h3>Location &amp; Contact</h3>
+          <p class="address">Almanaar Islamic Store<br>430 Coventry Road<br>Small Heath, Birmingham<br>B10 0UG</p>
+          <p>Phone / WhatsApp: <a href="tel:+441216845004"><strong>+44 121 684 5004</strong></a></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+            <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&query=Almanaar+Islamic+Store+430+Coventry+Road+Small+Heath,+Birmingham+B10+0UG" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="kicker">Get Started</div>
+      <h2>Call now to check stock</h2>
+      <p>Looking for a size, a title or a fragrance? Ask us — we&#x27;ll check the shelves for you.</p>
+      <a class="btn btn-gold" href="tel:+441216845004">☎ +44 121 684 5004</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span><strong style="color:var(--cream)">Almanaar Islamic Store</strong> · 430 Coventry Road, Small Heath, Birmingham, B10 0UG · +44 121 684 5004</span>
+    <span>Demo website — prepared as a sample</span>
+  </div>
+</footer>
+<div class="sticky-call"><a class="btn btn-gold" href="tel:+441216845004">☎ Call</a><a class="btn btn-wa" href="https://wa.me/441216845004" target="_blank" rel="noopener">WhatsApp</a></div>
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
