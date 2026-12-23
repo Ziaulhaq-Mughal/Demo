@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PodScribe — Podcast Transcript, Chapters &amp; Show Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef0f7; --surface:#ffffff; --surface2:#f6f7fc; --ink:#14172b; --muted:#5b6079;
+    --line:#dde0ee; --violet:#6c4cf1; --violet-d:#5638d8; --coral:#ff6b4a; --teal:#0e9f8a;
+    --dark:#10131f; --dark2:#171b2c; --on-dark:#f2f3fa; --on-dark-muted:#a7abc4;
+    --chip:#eceaff; --good:#0e9f8a; --shadow:0 18px 44px rgba(20,23,60,.13);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a0d17; --surface:#141827; --surface2:#191e31; --ink:#eef0fa; --muted:#a2a7c2;
+      --line:#262c47; --chip:#26204d; --shadow:0 18px 44px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Sora",sans-serif; line-height:1.12; margin:0}
+  p{margin:0}
+  button,input,select{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* ---------- Nav ---------- */
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px);
+      background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line)}
+  .nav-in{display:flex; align-items:center; gap:18px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Sora",sans-serif; font-weight:800; font-size:1.15rem; text-decoration:none}
+  .logo{width:36px; height:36px; border-radius:10px; background:var(--violet); display:grid; place-items:center; flex:none}
+  .nav-links{display:flex; gap:4px; margin-left:auto}
+  .nav-links a{text-decoration:none; font-weight:600; font-size:.95rem; color:var(--muted);
+               padding:10px 14px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center}
+  .nav-links a:hover{color:var(--ink); background:var(--surface2)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:none;
+       border-radius:12px; padding:12px 20px; min-height:48px; font-weight:800; font-size:.98rem;
+       background:var(--violet); color:#fff; text-decoration:none; transition:background .15s, transform .15s}
+  .btn:hover{background:var(--violet-d)}
+  .btn:active{transform:scale(.98)}
+  .btn.coral{background:var(--coral)} .btn.coral:hover{background:#f2542f}
+  .btn.ghost{background:var(--surface); color:var(--ink); border:1.5px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--violet); color:var(--violet)}
+  .btn.small{min-height:44px; padding:9px 16px; font-size:.92rem}
+  .nav-cta{margin-left:6px}
+  @media(max-width:640px){ .nav-links{display:none} .nav-cta{margin-left:auto} }
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--dark); color:var(--on-dark); overflow:hidden; position:relative}
+  .hero::after{content:""; position:absolute; inset:auto -10% -55% 45%; height:420px; border-radius:50%;
+               background:radial-gradient(closest-side, rgba(108,76,241,.38), transparent); pointer-events:none}
+  .hero-in{padding:56px 0 64px; position:relative; z-index:1}
+  .badge{display:inline-flex; align-items:center; gap:8px; background:var(--dark2); border:1px solid #2a3050;
+         color:var(--on-dark-muted); font-weight:700; font-size:.82rem; padding:7px 14px; border-radius:999px}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  .hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem); font-weight:800; letter-spacing:-.02em; max-width:15ch; margin-top:20px}
+  .hero h1 .hl{color:#b7a6ff}
+  .hero h1 .hl2{color:var(--coral)}
+  .hero .sub{color:var(--on-dark-muted); font-size:1.1rem; line-height:1.6; max-width:56ch; margin-top:16px; font-weight:500}
+  .hero .sub strong{color:var(--on-dark)}
+
+  .gen-card{background:var(--surface); color:var(--ink); border-radius:var(--radius); padding:20px;
+            margin-top:32px; box-shadow:var(--shadow); max-width:860px}
+  .gen-row{display:flex; gap:10px}
+  .url-box{flex:1; display:flex; align-items:center; gap:10px; border:1.5px solid var(--line);
+           border-radius:12px; padding:0 14px; background:var(--surface2); min-height:54px}
+  .url-box:focus-within{border-color:var(--violet)}
+  .url-box svg{flex:none; color:var(--muted)}
+  .url-box input{flex:1; min-width:0; border:none; background:none; color:var(--ink); font-size:1rem; font-weight:600; outline:none; min-height:52px}
+  .url-box input::placeholder{color:var(--muted); font-weight:500}
+  .gen-btn{min-height:54px; padding:0 26px; font-size:1.02rem; white-space:nowrap}
+  .gen-meta{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:14px; color:var(--muted); font-size:.88rem; font-weight:600}
+  .gen-meta span{display:inline-flex; align-items:center; gap:6px}
+  .gen-meta svg{color:var(--teal)}
+  .samples{margin-top:18px; display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+  .samples .lbl{font-size:.85rem; font-weight:800; color:var(--on-dark-muted); margin-right:2px}
+  .sample-chip{border:1px solid #2e3557; background:var(--dark2); color:var(--on-dark); border-radius:999px;
+               padding:10px 16px; min-height:44px; font-weight:700; font-size:.9rem; transition:border-color .15s, background .15s}
+  .sample-chip:hover{border-color:var(--violet)}
+  .sample-chip.active{background:var(--violet); border-color:var(--violet); color:#fff}
+  .err{display:none; margin-top:12px; background:#fff1ec; color:#b23c17; border:1px solid #ffd3c4;
+       padding:10px 14px; border-radius:10px; font-weight:700; font-size:.92rem}
+  @media (prefers-color-scheme: dark){ .err{background:#3a2019; color:#ffb59d; border-color:#5c3222} }
+  .err.show{display:block}
+  @media(max-width:640px){
+    .gen-row{flex-direction:column}
+    .gen-btn{width:100%}
+    .hero-in{padding:40px 0 48px}
+  }
+
+  /* ---------- Workspace ---------- */
+  .workspace{margin-top:-34px; position:relative; z-index:2}
+  .ws-card{background:var(--surface); border:1px solid var(--line); border-radius:22px; box-shadow:var(--shadow); overflow:hidden}
+  .ws-head{padding:22px 24px 0}
+  .demo-note{display:flex; gap:10px; align-items:flex-start; background:var(--chip); color:var(--ink);
+             border-radius:12px; padding:12px 16px; font-size:.92rem; font-weight:600; line-height:1.5; margin-bottom:18px}
+  .demo-note svg{flex:none; margin-top:2px; color:var(--violet)}
+  .ep-row{display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+  .ep-cover{width:64px; height:64px; border-radius:14px; flex:none; display:grid; place-items:center; color:#fff}
+  .ep-meta{flex:1; min-width:220px}
+  .ep-show{font-size:.82rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--violet)}
+  .ep-title{font-size:1.3rem; font-weight:700; margin-top:3px}
+  .ep-sub{color:var(--muted); font-size:.92rem; font-weight:600; margin-top:4px}
+  .ep-stats{display:flex; gap:10px; flex-wrap:wrap}
+  .stat{background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:8px 14px; text-align:center; min-width:84px}
+  .stat b{display:block; font-family:"Sora",sans-serif; font-size:1.05rem}
+  .stat span{font-size:.74rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted)}
+
+  .player{display:flex; align-items:center; gap:16px; margin-top:20px; background:var(--dark); border-radius:16px; padding:14px 18px}
+  .play-btn{width:52px; height:52px; border-radius:50%; border:none; background:var(--coral); color:#fff;
+            display:grid; place-items:center; flex:none; transition:transform .15s}
+  .play-btn:active{transform:scale(.94)}
+  .wave{flex:1; display:flex; align-items:center; gap:2.5px; height:48px; min-width:0; overflow:hidden}
+  .wave i{flex:1; min-width:2px; border-radius:2px; background:#3a4066; transition:background .2s}
+  .wave i.played{background:var(--violet)}
+  .wave i.now{background:var(--coral)}
+  .time{font-family:"JetBrains Mono",monospace; color:var(--on-dark-muted); font-size:.88rem; white-space:nowrap}
+  .time b{color:var(--on-dark)}
+
+  .tabs{display:flex; flex-wrap:wrap; gap:6px; padding:18px 24px 0}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{border:1.5px solid var(--line); background:var(--surface); color:var(--muted); border-radius:999px;
+       padding:10px 18px; min-height:44px; font-weight:800; font-size:.93rem; white-space:nowrap; transition:all .15s}
+  .tab:hover{color:var(--ink); border-color:var(--violet)}
+  .tab.active{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .ws-actions{display:flex; gap:10px; flex-wrap:wrap; padding:16px 24px 0}
+  .ws-body{padding:20px 24px 28px; min-height:340px}
+  @media(max-width:640px){ .ws-head,.ws-body{padding-left:16px;padding-right:16px} .tabs,.ws-actions{padding-left:16px;padding-right:16px} .tab{padding:9px 13px; font-size:.88rem} }
+
+  .search-row{margin-bottom:16px}
+  .search-box{display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:12px;
+              padding:0 14px; background:var(--surface2); max-width:420px}
+  .search-box input{flex:1; min-width:0; border:none; background:none; color:var(--ink); outline:none; min-height:46px; font-weight:600}
+  .search-box svg{color:var(--muted); flex:none}
+  .t-line{display:flex; gap:16px; padding:13px 14px; border-radius:12px; cursor:pointer; border:1px solid transparent; text-align:left; width:100%; background:none; color:inherit}
+  .t-line:hover{background:var(--surface2)}
+  .t-line.current{background:var(--chip); border-color:var(--violet)}
+  .t-time{font-family:"JetBrains Mono",monospace; font-size:.85rem; font-weight:600; color:var(--violet); flex:none; padding-top:2px; min-width:52px}
+  .t-who{font-weight:800; font-size:.9rem}
+  .t-text{color:var(--muted); line-height:1.6; font-weight:500; margin-top:2px}
+  .t-line.current .t-text{color:var(--ink)}
+  mark{background:#ffe08a; color:#14172b; border-radius:3px; padding:0 2px}
+  .empty{color:var(--muted); font-weight:600; padding:28px 4px; text-align:center}
+
+  .chapter{display:flex; gap:16px; align-items:flex-start; width:100%; text-align:left; background:var(--surface2);
+           border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:10px; color:inherit; min-height:44px}
+  .chapter:hover{border-color:var(--violet)}
+  .ch-time{font-family:"JetBrains Mono",monospace; font-weight:600; color:#fff; background:var(--violet);
+           border-radius:8px; padding:5px 10px; font-size:.85rem; flex:none}
+  .chapter h3{font-size:1.02rem}
+  .chapter p{color:var(--muted); font-weight:500; line-height:1.55; margin-top:4px; font-size:.95rem}
+
+  .prose{max-width:72ch; line-height:1.75; font-weight:500; color:var(--ink); font-size:1.02rem}
+  .prose p + p{margin-top:14px}
+  .takeaways{margin-top:22px}
+  .takeaways h3{font-size:1.05rem; margin-bottom:12px}
+  .takeaways ul{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+  .takeaways li{display:flex; gap:12px; background:var(--surface2); border:1px solid var(--line);
+                border-radius:12px; padding:14px 16px; font-weight:600; line-height:1.55}
+  .takeaways li svg{flex:none; color:var(--teal); margin-top:3px}
+  .quote{margin-top:22px; border-radius:16px; background:var(--dark); color:var(--on-dark); padding:24px}
+  .quote p{font-family:"Sora",sans-serif; font-size:1.25rem; font-weight:600; line-height:1.45}
+  .quote span{display:block; margin-top:10px; color:var(--on-dark-muted); font-weight:700; font-size:.9rem}
+
+  .notes h3{font-size:1.05rem; margin:20px 0 10px}
+  .notes h3:first-child{margin-top:0}
+  .notes p,.notes li{line-height:1.7; font-weight:500; color:var(--muted)}
+  .notes ul{margin:0; padding-left:20px; display:grid; gap:6px}
+  .kw{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+  .kw span{background:var(--chip); color:var(--ink); font-weight:700; font-size:.86rem; padding:7px 13px; border-radius:999px}
+
+  .social-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px}
+  .social-card{background:var(--surface2); border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:12px}
+  .social-card .plat{font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--violet)}
+  .social-card p{line-height:1.65; font-weight:500; flex:1}
+  .social-card button{align-self:flex-start}
+
+  /* processing overlay */
+  .processing{display:none; padding:44px 24px 52px; text-align:center}
+  .processing.show{display:block}
+  .spin-wave{display:flex; justify-content:center; align-items:center; gap:4px; height:56px; margin-bottom:22px}
+  .spin-wave i{width:6px; border-radius:3px; background:var(--violet); animation:bounce 1s ease-in-out infinite}
+  @keyframes bounce{0%,100%{height:14px}50%{height:52px}}
+  @media (prefers-reduced-motion: reduce){ .spin-wave i{animation:none; height:30px} html{scroll-behavior:auto} }
+  .processing h3{font-size:1.25rem}
+  .steps{list-style:none; margin:24px auto 0; padding:0; max-width:340px; text-align:left; display:grid; gap:12px}
+  .steps li{display:flex; align-items:center; gap:12px; font-weight:700; color:var(--muted)}
+  .steps .ic{width:28px;height:28px;border-radius:50%;border:2px solid var(--line); display:grid; place-items:center; flex:none; font-size:.8rem}
+  .steps li.doing{color:var(--ink)} .steps li.doing .ic{border-color:var(--violet); color:var(--violet)}
+  .steps li.done{color:var(--ink)} .steps li.done .ic{background:var(--teal); border-color:var(--teal); color:#fff}
+  .bar{height:8px; background:var(--surface2); border:1px solid var(--line); border-radius:99px; max-width:420px; margin:26px auto 0; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; background:var(--violet); border-radius:99px; transition:width .35s ease}
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0 8px}
+  .sec-head{max-width:640px}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem); font-weight:800; letter-spacing:-.01em}
+  .sec-head p{color:var(--muted); font-size:1.05rem; line-height:1.65; margin-top:12px; font-weight:500}
+  .feat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:36px}
+  .feat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .feat .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff;margin-bottom:16px}
+  .feat h3{font-size:1.08rem}
+  .feat p{color:var(--muted); line-height:1.65; font-weight:500; margin-top:8px; font-size:.96rem}
+
+  .how{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:36px; counter-reset:step}
+  .how-card{background:var(--dark); color:var(--on-dark); border-radius:var(--radius); padding:26px; position:relative}
+  .how-card .num{font-family:"Sora",sans-serif; font-size:2.4rem; font-weight:800; color:#3a4066}
+  .how-card h3{margin-top:10px; font-size:1.12rem}
+  .how-card p{color:var(--on-dark-muted); line-height:1.65; font-weight:500; margin-top:8px; font-size:.96rem}
+
+  .pricing{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:36px; align-items:stretch}
+  .plan{background:var(--surface); border:1.5px solid var(--line); border-radius:20px; padding:28px; display:flex; flex-direction:column}
+  .plan.pop{border-color:var(--violet); box-shadow:var(--shadow); position:relative}
+  .pop-tag{position:absolute; top:-14px; left:24px; background:var(--coral); color:#fff; font-weight:800;
+           font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; padding:6px 14px; border-radius:999px}
+  .plan h3{font-size:1.1rem}
+  .plan .for{color:var(--muted); font-weight:600; font-size:.92rem; margin-top:4px}
+  .price{font-family:"Sora",sans-serif; font-size:2.6rem; font-weight:800; margin-top:18px}
+  .price span{font-size:1rem; color:var(--muted); font-family:"Manrope"; font-weight:700}
+  .plan ul{list-style:none; margin:20px 0 26px; padding:0; display:grid; gap:11px; flex:1}
+  .plan li{display:flex; gap:10px; font-weight:600; line-height:1.5; font-size:.96rem}
+  .plan li svg{flex:none; color:var(--teal); margin-top:3px}
+  .plan .btn{width:100%}
+
+  .faq{margin-top:32px; display:grid; gap:10px; max-width:780px}
+  details{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:4px 20px}
+  summary{cursor:pointer; font-weight:800; padding:16px 0; min-height:44px; display:flex; align-items:center; list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; margin-left:auto; font-size:1.4rem; color:var(--violet); font-weight:600}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted); line-height:1.7; font-weight:500; padding:0 0 18px}
+
+  .cta-band{margin:72px 0 0; background:var(--violet); border-radius:24px; padding:44px 32px; color:#fff; text-align:center}
+  .cta-band h2{font-size:clamp(1.6rem,3.4vw,2.2rem); font-weight:800}
+  .cta-band p{opacity:.88; font-weight:600; margin:12px auto 24px; max-width:52ch; line-height:1.65}
+  .cta-band .btn{background:#fff; color:var(--violet-d)}
+  .cta-band .btn:hover{background:#efeaff}
+  footer{padding:40px 0 48px; color:var(--muted); font-weight:600; font-size:.92rem;
+         display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center}
+  footer .brand{color:var(--ink); font-size:1rem}
+  .toast{position:fixed; left:50%; bottom:calc(24px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+         transform:translate(-50%,80px); background:var(--ink); color:var(--bg); font-weight:800;
+         padding:14px 22px; border-radius:16px; width:max-content; box-shadow:var(--shadow); transition:transform .3s ease; z-index:99; max-width:92vw; text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="PodScribe home">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 10v4M8.5 6v12M13 3v18M17.5 7v10M21 10.5v3"/></svg>
+      </span>
+      PodScribe
+    </a>
+    <div class="nav-links">
+      <a href="#demo">Demo</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn small nav-cta" href="#demo">Try the demo</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <span class="badge"><span class="dot"></span> Interactive demo — no sign-up needed</span>
+    <h1>Paste an episode link. Get <span class="hl">transcript, chapters</span> &amp; <span class="hl2">show notes</span> in minutes.</h1>
+    <p class="sub">Podcasters spend <strong>2–3 hours per episode</strong> writing notes by hand. PodScribe turns one link into a searchable transcript, timestamped chapters, an SEO-ready summary and social posts — <strong>ready to publish</strong>.</p>
+
+    <div class="gen-card" id="demo">
+      <form class="gen-row" id="genForm">
+        <label class="url-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+          <input id="urlInput" type="url" inputmode="url" placeholder="Paste a Spotify, Apple Podcasts or YouTube link…" aria-label="Podcast episode link">
+        </label>
+        <button class="btn coral gen-btn" type="submit" id="genBtn">Generate notes</button>
+      </form>
+      <p class="err" id="urlErr" role="alert">That doesn’t look like a link. Paste a full episode URL — or tap a sample episode below.</p>
+      <div class="gen-meta">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Speaker labels</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Timestamps</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Export TXT · SRT · Markdown</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> First episodes free</span>
+      </div>
+    </div>
+
+    <div class="samples" role="group" aria-label="Sample episodes">
+      <span class="lbl">Try a sample:</span>
+      <button class="sample-chip active" data-sample="0" type="button">Startup founder interview</button>
+      <button class="sample-chip" data-sample="1" type="button">Health &amp; habits</button>
+      <button class="sample-chip" data-sample="2" type="button">True crime story</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ WORKSPACE ============ -->
+  <div class="workspace">
+    <div class="ws-card">
+      <div id="wsMain">
+        <div class="ws-head">
+          <p class="demo-note" id="demoNote">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span id="demoNoteText">This demo runs on a sample episode so you can see the full output. In the live product, your own link is transcribed by AI and returned the same way.</span>
+          </p>
+          <div class="ep-row">
+            <div class="ep-cover" id="epCover" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8.5 6v12M13 3v18M17.5 7v10M21 10.5v3"/></svg>
+            </div>
+            <div class="ep-meta">
+              <p class="ep-show" id="epShow"></p>
+              <h2 class="ep-title" id="epTitle"></h2>
+              <p class="ep-sub" id="epSub"></p>
+            </div>
+            <div class="ep-stats">
+              <div class="stat"><b id="statWords">—</b><span>Words</span></div>
+              <div class="stat"><b id="statChapters">—</b><span>Chapters</span></div>
+              <div class="stat"><b id="statSaved">~2.5 hrs</b><span>Saved</span></div>
+            </div>
+          </div>
+
+          <div class="player">
+            <button class="play-btn" id="playBtn" type="button" aria-label="Play sample preview">
+              <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </button>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <p class="time"><b id="timeNow">00:00</b> / <span id="timeTotal">42:10</span></p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Episode output">
+          <button class="tab active" data-tab="transcript" role="tab" type="button">Transcript</button>
+          <button class="tab" data-tab="chapters" role="tab" type="button">Chapters</button>
+          <button class="tab" data-tab="summary" role="tab" type="button">Summary</button>
+          <button class="tab" data-tab="notes" role="tab" type="button">Show notes</button>
+          <button class="tab" data-tab="social" role="tab" type="button">Social posts</button>
+        </div>
+
+        <div class="ws-actions">
+          <button class="btn small" id="copyBtn" type="button">Copy this tab</button>
+          <button class="btn small ghost" id="dlMd" type="button">Download .md</button>
+          <button class="btn small ghost" id="dlSrt" type="button">Download .srt subtitles</button>
+        </div>
+
+        <div class="ws-body" id="wsBody"></div>
+      </div>
+
+      <div class="processing" id="processing" aria-live="polite">
+        <div class="spin-wave" aria-hidden="true">
+          <i style="animation-delay:0s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.24s"></i>
+          <i style="animation-delay:.36s"></i><i style="animation-delay:.48s"></i><i style="animation-delay:.6s"></i>
+          <i style="animation-delay:.72s"></i>
+        </div>
+        <h3 id="procTitle">Working on your episode…</h3>
+        <ul class="steps" id="procSteps">
+          <li><span class="ic">1</span> Fetching episode audio</li>
+          <li><span class="ic">2</span> Transcribing &amp; labelling speakers</li>
+          <li><span class="ic">3</span> Detecting chapters</li>
+          <li><span class="ic">4</span> Writing summary &amp; show notes</li>
+        </ul>
+        <div class="bar"><i id="procBar"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features">
+    <div class="sec-head">
+      <h2>Everything an episode needs after you hit record</h2>
+      <p>One link in, a complete publishing pack out. Built for independent podcasters who do everything themselves.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <div class="ic" style="background:var(--violet)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></svg></div>
+        <h3>Searchable transcript</h3>
+        <p>Word-accurate text with speaker names and timestamps. Google can index it, listeners can search it, and quotes are one click away.</p>
+      </article>
+      <article class="feat">
+        <div class="ic" style="background:var(--coral)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="17" r="2.4"/></svg></div>
+        <h3>Auto chapters</h3>
+        <p>Topic changes are detected automatically and turned into timestamped chapters for Spotify, Apple Podcasts and YouTube.</p>
+      </article>
+      <article class="feat">
+        <div class="ic" style="background:var(--teal)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></div>
+        <h3>Summary &amp; show notes</h3>
+        <p>A clean episode summary, key takeaways, guest links section and SEO keywords — written in your show’s voice, ready to paste.</p>
+      </article>
+      <article class="feat">
+        <div class="ic" style="background:#e8a13a"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+        <h3>Social posts</h3>
+        <p>The best quotes become ready-to-post captions for X, LinkedIn and Instagram, so promotion doesn’t wait for inspiration.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section>
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>No uploads, no editing software, no copy-pasting from a transcript tool into a notes doc.</p>
+    </div>
+    <div class="how">
+      <article class="how-card"><p class="num">01</p><h3>Paste your link</h3><p>Drop in a Spotify, Apple Podcasts, YouTube or RSS episode link — or upload an audio file directly.</p></article>
+      <article class="how-card"><p class="num">02</p><h3>AI does the listening</h3><p>The episode is transcribed, speakers are labelled, and topics are split into chapters automatically.</p></article>
+      <article class="how-card"><p class="num">03</p><h3>Publish everywhere</h3><p>Copy the show notes into your host, download subtitles for YouTube, and post the social captions.</p></article>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="sec-head">
+      <h2>Pricing that pays for itself in one episode</h2>
+      <p>If PodScribe saves you two hours a week, the Creator plan costs less than a coffee per episode.</p>
+    </div>
+    <div class="pricing">
+      <article class="plan">
+        <h3>Free</h3><p class="for">Try it on your next episode</p>
+        <p class="price">$0<span> / forever</span></p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>2 episodes per month</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Full transcript with timestamps</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Auto chapters</li>
+        </ul>
+        <a class="btn ghost" href="#demo">Start free</a>
+      </article>
+      <article class="plan pop">
+        <span class="pop-tag">Most popular</span>
+        <h3>Creator</h3><p class="for">For weekly podcasters</p>
+        <p class="price">$14<span> / month</span></p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 episodes per month</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Transcript, chapters &amp; summary</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>SEO show notes &amp; keywords</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>SRT subtitles for YouTube</li>
+        </ul>
+        <a class="btn" href="#demo">Try the demo first</a>
+      </article>
+      <article class="plan">
+        <h3>Pro</h3><p class="for">For daily shows &amp; networks</p>
+        <p class="price">$19<span> / month</span></p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30 episodes per month</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Everything in Creator</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Social posts for every episode</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Priority processing</li>
+        </ul>
+        <a class="btn ghost" href="#demo">Try the demo first</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="sec-head"><h2>Questions podcasters ask</h2></div>
+    <div class="faq">
+      <details>
+        <summary>Which links does it accept?</summary>
+        <p>Spotify, Apple Podcasts, YouTube and RSS episode links, plus direct audio uploads (MP3, WAV, M4A). If your show is published anywhere, PodScribe can read it.</p>
+      </details>
+      <details>
+        <summary>How accurate is the transcript?</summary>
+        <p>For clear English audio, expect around 95% word accuracy with automatic speaker labels. Names and technical terms can be corrected with find-and-replace across the whole episode.</p>
+      </details>
+      <details>
+        <summary>How long does an episode take?</summary>
+        <p>A typical 45-minute episode is ready in about 3–5 minutes. You get an email when it’s done, so you don’t have to keep the tab open.</p>
+      </details>
+      <details>
+        <summary>Can I cancel anytime?</summary>
+        <p>Yes. Plans are month-to-month with no lock-in, and everything you generated stays downloadable after you cancel.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>Your next episode could publish itself</h2>
+    <p>Run the demo above, see the full output, and imagine getting this for every episode you release.</p>
+    <a class="btn" href="#demo">Run the demo again</a>
+  </div>
+
+  <footer>
+    <a class="brand" href="#top">
+      <span class="logo" style="width:28px;height:28px;border-radius:8px" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 10v4M8.5 6v12M13 3v18M17.5 7v10M21 10.5v3"/></svg>
+      </span>
+      PodScribe
+    </a>
+    <span>Demo build — sample episode data. Live version connects AI transcription.</span>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var SAMPLES = [
+{
+  show:"The Builder’s Playbook", title:"Ep. 42 — From Garage to $1M: Sara’s Solo Founder Story",
+  sub:"Host: Dan Reeves · Guest: Sara Malik · 42 min", duration:2530, color:"#6c4cf1",
+  transcript:[
+    [0,"Dan Reeves","Welcome back to The Builder’s Playbook. Today’s guest built a software business to a million dollars in revenue with no co-founder and no investors. Sara Malik, welcome."],
+    [38,"Sara Malik","Thanks for having me, Dan. And honestly, the no-investor part was not a strategy at first — nobody would fund a one-person company. It became the strategy later."],
+    [74,"Dan Reeves","Take us back to the beginning. You were working a support job and building at night. What was the first version?"],
+    [112,"Sara Malik","It was embarrassingly small. A spreadsheet with a nicer face. But it solved one painful problem for property managers, and I charged nine dollars a month from day one."],
+    [186,"Dan Reeves","Charging from day one is the opposite of what most founders do. Why?"],
+    [214,"Sara Malik","Because free users lie to you politely. A paying customer tells you the truth with their wallet. My first ten customers shaped the entire roadmap."],
+    [402,"Dan Reeves","You famously do all your own customer support. Even now, at a million in revenue?"],
+    [436,"Sara Malik","Every Monday morning, two hours. Support tickets are the cheapest market research on earth. Half my best features started as complaints."],
+    [812,"Dan Reeves","What broke first when growth hit?"],
+    [845,"Sara Malik","Me. I was the bottleneck for everything — code, support, sales calls. I had to write down every recurring decision into a playbook before I could hire anyone."],
+    [1290,"Dan Reeves","Let’s talk numbers. When did you know it was working?"],
+    [1324,"Sara Malik","Month fourteen. Revenue covered my salary, then doubled it. But the real signal was churn dropping below two percent. People were staying."],
+    [1875,"Dan Reeves","What would you tell someone listening who is building at night right now?"],
+    [1908,"Sara Malik","Sell before you scale. Ten happy paying customers beat ten thousand free signups. And protect your mornings — that is when the real work happens."],
+    [2280,"Dan Reeves","Sara Malik, thank you. Where can people find the playbook you mentioned?"],
+    [2312,"Sara Malik","Everything is linked in the show notes. And if you are a solo founder, my inbox is open — I still answer it myself."]
+  ],
+  chapters:[
+    [0,"A million dollars, no investors","Sara explains how being unfundable became her biggest advantage."],
+    [74,"The spreadsheet that started it","The embarrassingly small first version — and why she charged from day one."],
+    [402,"Support tickets as market research","Why Sara still answers support every Monday morning."],
+    [812,"When the founder becomes the bottleneck","Writing the decision playbook that made hiring possible."],
+    [1290,"The numbers that mattered","Month fourteen, churn under two percent, and the signal that it was working."],
+    [1875,"Advice for night-time builders","Sell before you scale, and protect your mornings."]
+  ],
+  summary:[
+    "Sara Malik built a property-management software business to $1M in annual revenue as a solo founder, without outside investment. What began as a paid spreadsheet alternative — nine dollars a month from day one — grew through obsessive attention to paying customers rather than free signups.",
+    "In this episode she breaks down why charging early produces honest feedback, how two hours of weekly customer support became her product roadmap, and the decision playbook she had to write when she herself became the company’s bottleneck. She closes with the numbers that told her it was working and practical advice for anyone building a business at night."
+  ],
+  takeaways:[
+    "Free users lie politely; paying customers tell the truth with their wallet.",
+    "Customer support is the cheapest market research available — schedule it weekly.",
+    "Before hiring, write down every recurring decision so others can make them.",
+    "Churn below 2% is a stronger signal than raw signup growth.",
+    "Ten happy paying customers beat ten thousand free signups."
+  ],
+  quote:"Free users lie to you politely. A paying customer tells you the truth with their wallet.",
+  quoteBy:"— Sara Malik, 03:34",
+  notesIntro:"Solo founder Sara Malik shares how she grew a one-person software business to $1M in revenue without investors — starting with a paid spreadsheet, learning from support tickets, and writing the playbook that let her finally hire.",
+  notesBullets:["Why charging from day one beats chasing free users","The Monday-morning support ritual behind her best features","The decision playbook every solo founder needs before hiring","The churn number that signalled real product-market fit"],
+  keywords:["solo founder","bootstrapping","SaaS growth","customer support","churn","indie hacker","product-market fit"],
+  social:[
+    ["X / Twitter","“Free users lie to you politely. A paying customer tells you the truth with their wallet.”\n\nSara Malik built a $1M SaaS alone, charging $9/mo from day one. Full story in Ep. 42 of The Builder’s Playbook 🎧"],
+    ["LinkedIn","She had no co-founder, no investors, and a spreadsheet with a nicer face.\n\n14 months later, revenue doubled her salary. Sara Malik breaks down the solo-founder playbook — support tickets, decision docs, and churn under 2% — on this week’s episode."],
+    ["Instagram","POV: you’re the founder, the support team, and the sales department 😅\n\nSara did all three on the way to $1M. Her rule? Ten happy paying customers > 10,000 free signups. Link in bio for Ep. 42."]
+  ]
+},
+{
+  show:"The Daily Reset", title:"Ep. 118 — Sleep, Steps & the 10-Minute Morning Rule",
+  sub:"Host: Maya Chen · Guest: Dr. Omar Farouk · 36 min", duration:2160, color:"#0e9f8a",
+  transcript:[
+    [0,"Maya Chen","Welcome to The Daily Reset. If you have ever promised yourself a 5 a.m. routine and failed by Wednesday, this episode is for you. Dr. Omar Farouk studies habit formation."],
+    [42,"Dr. Omar Farouk","The problem is not discipline, Maya. The problem is designing routines for a person you wish you were, instead of the person you actually are."],
+    [118,"Maya Chen","You talk about a ten-minute morning rule. What is it?"],
+    [145,"Dr. Omar Farouk","The first ten minutes decide the day. Light, movement, and one small win — in that order. Sunlight within an hour of waking sets your body clock better than any supplement."],
+    [386,"Maya Chen","And sleep? Everyone knows eight hours, nobody gets them."],
+    [414,"Dr. Omar Farouk","Consistency beats duration. Waking at the same time every day — even weekends — does more for energy than chasing a perfect eight hours twice a week."],
+    [720,"Maya Chen","Let’s talk steps. Is ten thousand real, or marketing?"],
+    [748,"Dr. Omar Farouk","Mostly marketing, but useful marketing. Benefits climb steeply to about seven thousand steps, then level off. The best number is the one you will repeat daily."],
+    [1110,"Maya Chen","What about people who work nights or care for small children?"],
+    [1142,"Dr. Omar Farouk","Anchor to your wake time, not the clock. Light and movement after waking work at 6 a.m. or 6 p.m. The sequence matters, not the hour."],
+    [1560,"Maya Chen","If listeners change one thing this week?"],
+    [1588,"Dr. Omar Farouk","Put your shoes by the door tonight. Make the first step so easy that skipping feels harder than doing it. Environment beats motivation, every time."],
+    [1930,"Maya Chen","Dr. Farouk, thank you. The ten-minute checklist is in the show notes."],
+    [1958,"Dr. Omar Farouk","Thank you, Maya. Small, daily, boring — that is where health actually lives."]
+  ],
+  chapters:[
+    [0,"Why 5 a.m. routines fail","Designing for the person you are, not the person you wish you were."],
+    [118,"The 10-minute morning rule","Light, movement, one small win — in that order."],
+    [386,"Sleep: consistency over duration","Why a fixed wake time beats chasing eight perfect hours."],
+    [720,"Is 10,000 steps real?","Where the benefit curve actually flattens."],
+    [1110,"Shift workers & new parents","Anchor habits to wake time, not the clock."],
+    [1560,"One change this week","Shoes by the door: environment beats motivation."]
+  ],
+  summary:[
+    "Habit researcher Dr. Omar Farouk explains why ambitious morning routines collapse by Wednesday — and what to do instead. His ten-minute rule (light, movement, one small win) is designed for real schedules, including shift workers and new parents.",
+    "The conversation covers sleep consistency versus duration, what the research actually says about daily step counts, and why environment design — shoes by the door tonight — outperforms motivation every time."
+  ],
+  takeaways:[
+    "Design routines for the person you are, not the person you wish you were.",
+    "Sunlight within an hour of waking sets the body clock better than supplements.",
+    "A consistent wake time beats occasional perfect eight-hour nights.",
+    "Step benefits climb steeply to ~7,000 a day, then level off.",
+    "Environment beats motivation: make the first step effortless."
+  ],
+  quote:"Environment beats motivation, every time. Make the first step so easy that skipping feels harder than doing it.",
+  quoteBy:"— Dr. Omar Farouk, 26:28",
+  notesIntro:"Dr. Omar Farouk shares the 10-minute morning rule, the truth about 10,000 steps, and why sleep consistency matters more than duration — a routine designed for real life, not 5 a.m. influencers.",
+  notesBullets:["The 10-minute morning rule: light, movement, one small win","Sleep consistency vs. duration — what the research says","Where step-count benefits actually level off","Habit anchors for shift workers and new parents"],
+  keywords:["morning routine","sleep habits","habit formation","10,000 steps","circadian rhythm","wellness","behaviour change"],
+  social:[
+    ["X / Twitter","Your 5 a.m. routine didn’t fail because you lack discipline.\n\nIt failed because you designed it for a person you wish you were.\n\nDr. Omar Farouk’s 10-minute rule, on Ep. 118 of The Daily Reset 🎧"],
+    ["LinkedIn","Consistency beats duration — in sleep and in work.\n\nHabit researcher Dr. Omar Farouk explains why a fixed wake time outperforms chasing perfect eight-hour nights, and why environment design beats motivation. New episode out now."],
+    ["Instagram","Shoes by the door tonight. That’s it. That’s the habit hack 👟\n\nLight → movement → one small win. The 10-minute morning rule is in Ep. 118, link in bio."]
+  ]
+},
+{
+  show:"Cold Trail", title:"Ep. 7 — The Lighthouse Keeper Who Vanished",
+  sub:"Host: June Park · Narrated investigation · 48 min", duration:2880, color:"#e8a13a",
+  transcript:[
+    [0,"June Park","On the morning of December 12th, 1974, the relief boat reached Greyrock Lighthouse and found the door locked from the inside. The keeper, Thomas Wren, was gone."],
+    [46,"June Park","His breakfast sat untouched. His coat hung by the door. And the logbook’s final entry, in steady handwriting, read only: ‘Light rotating. Sea calm. All well.’"],
+    [190,"Archival Recording","Greyrock, Greyrock, this is mainland station. You missed the six o’clock check-in. Respond, over."],
+    [232,"June Park","There was no response — because by six o’clock, the lamp room was already empty. What happened in the eleven hours before?"],
+    [540,"June Park","Thomas Wren was fifty-eight, a keeper for thirty years. Colleagues described him as meticulous to a fault. He had never missed a check-in. Not once."],
+    [905,"Ellen Wren (daughter)","People think he ran away. My father counted the stairs every night — one hundred and twelve. A man like that does not simply walk into the sea."],
+    [1240,"June Park","The official inquiry concluded he fell from the gallery deck. But the gallery railing was four feet high, and the deck that morning was dry."],
+    [1605,"June Park","Then there is the second set of footprints in the coal dust — smaller, and never explained in the report. We found the original photographs in the county archive."],
+    [1980,"June Park","A fishing crew reported a rowing boat near Greyrock at midnight, lights off. The inquiry never interviewed them. We did."],
+    [2340,"June Park","Fifty years on, the lighthouse is automated and the logbook sits in a museum. But the last page still asks its question: who locked the door?"],
+    [2620,"June Park","Next week on Cold Trail: the midnight boat, and the name Ellen Wren has waited fifty years to hear. I’m June Park. Stay curious."]
+  ],
+  chapters:[
+    [0,"Locked from the inside","The relief boat finds an empty lighthouse and an untouched breakfast."],
+    [190,"The missed check-in","The last radio call and the eleven missing hours."],
+    [540,"Thomas Wren, keeper for 30 years","A meticulous man who never missed a check-in."],
+    [905,"‘He counted the stairs’","Ellen Wren on the father the inquiry never understood."],
+    [1240,"The official story falls apart","A four-foot railing, a dry deck, and an unexplained second set of footprints."],
+    [1980,"The midnight boat","The witnesses the inquiry never interviewed."],
+    [2340,"Who locked the door?","Fifty years on, the logbook’s final question."]
+  ],
+  summary:[
+    "In December 1974, lighthouse keeper Thomas Wren vanished from Greyrock Lighthouse, leaving a locked door, an untouched breakfast, and a logbook entry that read: ‘Light rotating. Sea calm. All well.’ The official inquiry ruled it an accidental fall.",
+    "Host June Park reopens the case with county archive photographs the inquiry overlooked — including a second set of footprints in the coal dust — and tracks down the fishing crew who saw a lights-off rowing boat near the rock at midnight. Fifty years later, the central question remains: who locked the door?"
+  ],
+  takeaways:[
+    "The lighthouse door was locked from the inside; Wren’s coat and breakfast were untouched.",
+    "Wren had never missed a check-in in thirty years as keeper.",
+    "The gallery railing was four feet high and the deck was dry that morning.",
+    "Archive photos show a second, smaller set of footprints never mentioned in the report.",
+    "A fishing crew saw a dark rowing boat at midnight and was never interviewed."
+  ],
+  quote:"My father counted the stairs every night — one hundred and twelve. A man like that does not simply walk into the sea.",
+  quoteBy:"— Ellen Wren, 15:05",
+  notesIntro:"A locked door, an untouched breakfast, and a logbook that ends mid-routine. June Park reopens the 1974 disappearance of lighthouse keeper Thomas Wren — with archive evidence the original inquiry never explained.",
+  notesBullets:["The morning the relief boat found Greyrock empty","Archive photographs and the second set of footprints","The midnight boat witnesses, interviewed for the first time","Next week: the name Ellen Wren has waited 50 years to hear"],
+  keywords:["true crime","cold case","lighthouse mystery","1974 disappearance","Greyrock","unsolved","investigation"],
+  social:[
+    ["X / Twitter","Locked door. Untouched breakfast. Logbook entry: ‘Sea calm. All well.’\n\nThen Thomas Wren was gone.\n\nEp. 7 of Cold Trail reopens the Greyrock Lighthouse case 🎧"],
+    ["LinkedIn","Fifty years ago, a lighthouse keeper vanished from a locked tower. The inquiry called it an accident.\n\nThe archive photographs tell a different story. Cold Trail Ep. 7 is out now."],
+    ["Instagram","112 stairs. He counted them every night. 🗼\n\nSo how did Thomas Wren disappear from a locked lighthouse? Ep. 7, link in bio. #ColdTrail"]
+  ]
+}
+];
+
+var state = { sample:0, tab:"transcript", playing:false, now:0, timer:null, query:"" };
+var $ = function(id){ return document.getElementById(id); };
+
+function fmt(s){
+  s = Math.max(0, Math.floor(s));
+  var m = Math.floor(s/60), sec = s%60;
+  return (m<10?"0":"")+m+":"+(sec<10?"0":"")+sec;
+}
+function esc(t){
+  return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- Waveform ---------- */
+function buildWave(){
+  var wave = $("wave"); wave.innerHTML = "";
+  var seed = 7 + state.sample*13;
+  for (var i=0;i<72;i++){
+    seed = (seed*9301+49297)%233280;
+    var r = seed/233280;
+    var bar = document.createElement("i");
+    bar.style.height = (18 + Math.round(r*78)) + "%";
+    wave.appendChild(bar);
+  }
+  paintWave();
+}
+function paintWave(){
+  var ep = SAMPLES[state.sample];
+  var frac = ep.duration ? state.now/ep.duration : 0;
+  var bars = $("wave").children;
+  for (var i=0;i<bars.length;i++){
+    var f = i/bars.length;
+    bars[i].className = f < frac-0.012 ? "played" : (Math.abs(f-frac)<=0.012 && state.now>0 ? "now" : "");
+  }
+  $("timeNow").textContent = fmt(state.now);
+  $("timeTotal").textContent = fmt(ep.duration);
+}
+
+/* ---------- Render episode ---------- */
+function renderEpisode(){
+  var ep = SAMPLES[state.sample];
+  $("epShow").textContent = ep.show;
+  $("epTitle").textContent = ep.title;
+  $("epSub").textContent = ep.sub;
+  $("epCover").style.background = ep.color;
+  var words = ep.transcript.reduce(function(a,l){ return a + l[2].split(/\s+/).length; },0);
+  $("statWords").textContent = words.toLocaleString();
+  $("statChapters").textContent = ep.chapters.length;
+  document.querySelectorAll(".sample-chip").forEach(function(c){
+    c.classList.toggle("active", +c.dataset.sample === state.sample);
+  });
+  buildWave();
+  renderTab();
+}
+
+function currentLineIdx(){
+  var ep = SAMPLES[state.sample], idx = -1;
+  for (var i=0;i<ep.transcript.length;i++){ if (ep.transcript[i][0] <= state.now) idx = i; }
+  return idx;
+}
+
+function renderTab(){
+  var ep = SAMPLES[state.sample], body = $("wsBody"), html = "";
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.classList.toggle("active", t.dataset.tab === state.tab);
+  });
+
+  if (state.tab === "transcript"){
+    html += '<div class="search-row"><label class="search-box">' +
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+      '<input id="tSearch" type="search" placeholder="Search the transcript…" value="'+esc(state.query)+'" aria-label="Search transcript"></label></div>';
+    var q = state.query.trim().toLowerCase(), cur = currentLineIdx(), shown = 0;
+    ep.transcript.forEach(function(line,i){
+      if (q && line[2].toLowerCase().indexOf(q)===-1 && line[1].toLowerCase().indexOf(q)===-1) return;
+      shown++;
+      var text = esc(line[2]);
+      if (q){
+        var re = new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+        text = text.replace(re,"<mark>$1</mark>");
+      }
+      html += '<button type="button" class="t-line'+(i===cur?" current":"")+'" data-seek="'+line[0]+'">' +
+        '<span class="t-time">'+fmt(line[0])+'</span><span><span class="t-who">'+esc(line[1])+'</span>' +
+        '<span class="t-text" style="display:block">'+text+'</span></span></button>';
+    });
+    if (!shown) html += '<p class="empty">No matches for “'+esc(state.query)+'” in this episode.</p>';
+  }
+
+  if (state.tab === "chapters"){
+    ep.chapters.forEach(function(ch){
+      html += '<button type="button" class="chapter" data-seek="'+ch[0]+'">' +
+        '<span class="ch-time">'+fmt(ch[0])+'</span><span><h3>'+esc(ch[1])+'</h3><p>'+esc(ch[2])+'</p></span></button>';
+    });
+    html += '<p class="empty" style="text-align:left;padding:10px 2px">Tap a chapter to jump the preview player and transcript to that moment.</p>';
+  }
+
+  if (state.tab === "summary"){
+    html += '<div class="prose">' + ep.summary.map(function(p){ return "<p>"+esc(p)+"</p>"; }).join("") + '</div>';
+    html += '<div class="takeaways"><h3>Key takeaways</h3><ul>' + ep.takeaways.map(function(t){
+      return '<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>'+esc(t)+'</span></li>';
+    }).join("") + '</ul></div>';
+    html += '<div class="quote"><p>“'+esc(ep.quote)+'”</p><span>'+esc(ep.quoteBy)+'</span></div>';
+  }
+
+  if (state.tab === "notes"){
+    html += '<div class="notes"><h3>'+esc(ep.title)+'</h3><p>'+esc(ep.notesIntro)+'</p>' +
+      '<h3>In this episode</h3><ul>' + ep.notesBullets.map(function(b){ return "<li>"+esc(b)+"</li>"; }).join("") + '</ul>' +
+      '<h3>Chapters</h3><ul>' + ep.chapters.map(function(ch){ return "<li><strong>"+fmt(ch[0])+"</strong> — "+esc(ch[1])+"</li>"; }).join("") + '</ul>' +
+      '<h3>Keywords</h3><div class="kw">' + ep.keywords.map(function(k){ return "<span>"+esc(k)+"</span>"; }).join("") + '</div></div>';
+  }
+
+  if (state.tab === "social"){
+    html += '<div class="social-grid">' + ep.social.map(function(s,i){
+      return '<article class="social-card"><p class="plat">'+esc(s[0])+'</p><p>'+esc(s[1]).replace(/\n/g,"<br>")+'</p>' +
+        '<button type="button" class="btn small ghost" data-copy-social="'+i+'">Copy post</button></article>';
+    }).join("") + '</div>';
+  }
+
+  body.innerHTML = html;
+
+  var search = $("tSearch");
+  if (search){
+    search.addEventListener("input", function(){
+      state.query = search.value;
+      var pos = search.selectionStart;
+      renderTab();
+      var s2 = $("tSearch"); s2.focus(); s2.setSelectionRange(pos,pos);
+    });
+  }
+  body.querySelectorAll("[data-seek]").forEach(function(el){
+    el.addEventListener("click", function(){
+      seekTo(+el.dataset.seek);
+      if (state.tab === "chapters"){ state.tab = "transcript"; renderTab(); }
+    });
+  });
+  body.querySelectorAll("[data-copy-social]").forEach(function(el){
+    el.addEventListener("click", function(){
+      copyText(SAMPLES[state.sample].social[+el.dataset.copySocial][1], "Post copied — ready to paste.");
+    });
+  });
+}
+
+/* ---------- Player (demo preview) ---------- */
+function seekTo(sec){
+  state.now = sec; paintWave();
+  if (state.tab === "transcript") renderTab();
+}
+function setPlaying(on){
+  state.playing = on;
+  $("playIcon").innerHTML = on
+    ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
+    : '<path d="M7 4.5v15l13-7.5z"/>';
+  $("playBtn").setAttribute("aria-label", on ? "Pause sample preview" : "Play sample preview");
+  clearInterval(state.timer);
+  if (on){
+    /* Preview runs at 30x so the demo moves visibly */
+    state.timer = setInterval(function(){
+      var ep = SAMPLES[state.sample];
+      state.now += 3;
+      if (state.now >= ep.duration){ state.now = ep.duration; setPlaying(false); }
+      paintWave();
+      if (state.tab === "transcript") renderTab();
+    }, 100);
+  }
+}
+$("playBtn").addEventListener("click", function(){
+  if (!state.playing && state.now >= SAMPLES[state.sample].duration) state.now = 0;
+  setPlaying(!state.playing);
+});
+
+/* ---------- Tabs & samples ---------- */
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ state.tab = t.dataset.tab; renderTab(); });
+});
+document.querySelectorAll(".sample-chip").forEach(function(c){
+  c.addEventListener("click", function(){ runProcessing(+c.dataset.sample, null); });
+});
+
+/* ---------- Generate flow ---------- */
+function runProcessing(sampleIdx, pastedUrl){
+  setPlaying(false); state.now = 0; state.query = "";
+  $("wsMain").style.display = "none";
+  var proc = $("processing"); proc.classList.add("show");
+  $("procTitle").textContent = pastedUrl ? "Working on your episode…" : "Loading sample episode…";
+  var steps = $("procSteps").children, bar = $("procBar");
+  for (var i=0;i<steps.length;i++){ steps[i].className = ""; steps[i].querySelector(".ic").textContent = i+1; }
+  bar.style.width = "4%";
+  document.querySelector(".workspace").scrollIntoView({behavior:"smooth", block:"start"});
+
+  var step = 0;
+  function advance(){
+    if (step > 0){ steps[step-1].className = "done"; steps[step-1].querySelector(".ic").innerHTML =
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'; }
+    if (step >= steps.length){
+      bar.style.width = "100%";
+      setTimeout(function(){
+        proc.classList.remove("show");
+        $("wsMain").style.display = "";
+        state.sample = sampleIdx; state.tab = "transcript";
+        $("demoNoteText").textContent = pastedUrl
+          ? "Demo mode: your link was received, and this is sample output showing exactly what the live product returns. Connect AI transcription and this becomes your real episode."
+          : "This demo runs on a sample episode so you can see the full output. In the live product, your own link is transcribed by AI and returned the same way.";
+        renderEpisode();
+        toast("Notes ready — transcript, chapters, summary & social posts.");
+      }, 350);
+      return;
+    }
+    steps[step].className = "doing";
+    bar.style.width = (8 + step*24) + "%";
+    step++;
+    setTimeout(advance, 620);
+  }
+  setTimeout(advance, 250);
+}
+
+$("genForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var url = $("urlInput").value.trim();
+  var err = $("urlErr");
+  if (!url){
+    err.textContent = "Paste an episode link first — or tap a sample episode below to see the output.";
+    err.classList.add("show"); $("urlInput").focus(); return;
+  }
+  var ok = false;
+  try { var u = new URL(url); ok = (u.protocol === "http:" || u.protocol === "https:") && u.hostname.indexOf(".") > -1; } catch(_){ ok = false; }
+  if (!ok){
+    err.textContent = "That doesn’t look like a link. Paste a full episode URL — or tap a sample episode below.";
+    err.classList.add("show"); $("urlInput").focus(); return;
+  }
+  err.classList.remove("show");
+  runProcessing(state.sample, url);
+});
+$("urlInput").addEventListener("input", function(){ $("urlErr").classList.remove("show"); });
+
+/* ---------- Copy & downloads ---------- */
+function copyText(text, msg){
+  function done(){ toast(msg); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(_){ toast("Copy failed — select the text manually."); }
+    document.body.removeChild(ta);
+  }
+}
+function tabText(){
+  var ep = SAMPLES[state.sample];
+  if (state.tab === "transcript")
+    return ep.title + "\n\n" + ep.transcript.map(function(l){ return "["+fmt(l[0])+"] "+l[1]+": "+l[2]; }).join("\n\n");
+  if (state.tab === "chapters")
+    return ep.chapters.map(function(ch){ return fmt(ch[0])+" "+ch[1]; }).join("\n");
+  if (state.tab === "summary")
+    return ep.summary.join("\n\n") + "\n\nKey takeaways:\n" + ep.takeaways.map(function(t){ return "- "+t; }).join("\n");
+  if (state.tab === "notes")
+    return ep.title + "\n\n" + ep.notesIntro + "\n\nIn this episode:\n" +
+      ep.notesBullets.map(function(b){ return "- "+b; }).join("\n") +
+      "\n\nChapters:\n" + ep.chapters.map(function(ch){ return fmt(ch[0])+" "+ch[1]; }).join("\n") +
+      "\n\nKeywords: " + ep.keywords.join(", ");
+  return ep.social.map(function(s){ return s[0]+":\n"+s[1]; }).join("\n\n");
+}
+$("copyBtn").addEventListener("click", function(){ copyText(tabText(), "Copied — paste it anywhere."); });
+
+function download(name, text){
+  var blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  toast("Downloaded " + name);
+}
+function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48); }
+$("dlMd").addEventListener("click", function(){
+  var ep = SAMPLES[state.sample];
+  var md = "# " + ep.title + "\n\n_" + ep.show + " · " + ep.sub + "_\n\n## Summary\n\n" +
+    ep.summary.join("\n\n") + "\n\n## Key takeaways\n\n" +
+    ep.takeaways.map(function(t){ return "- "+t; }).join("\n") +
+    "\n\n## Chapters\n\n" + ep.chapters.map(function(ch){ return "- **"+fmt(ch[0])+"** "+ch[1]+" — "+ch[2]; }).join("\n") +
+    "\n\n## Show notes\n\n" + ep.notesIntro + "\n\n" +
+    ep.notesBullets.map(function(b){ return "- "+b; }).join("\n") +
+    "\n\n**Keywords:** " + ep.keywords.join(", ") +
+    "\n\n## Social posts\n\n" + ep.social.map(function(s){ return "### "+s[0]+"\n\n"+s[1]; }).join("\n\n") +
+    "\n\n## Transcript\n\n" + ep.transcript.map(function(l){ return "**["+fmt(l[0])+"] "+l[1]+":** "+l[2]; }).join("\n\n") + "\n";
+  download(slug(ep.title) + ".md", md);
+});
+function srtTime(s){
+  var h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = Math.floor(s%60);
+  function p(n){ return (n<10?"0":"")+n; }
+  return p(h)+":"+p(m)+":"+p(sec)+",000";
+}
+$("dlSrt").addEventListener("click", function(){
+  var ep = SAMPLES[state.sample];
+  var srt = ep.transcript.map(function(l,i){
+    var end = i+1 < ep.transcript.length ? ep.transcript[i+1][0] : ep.duration;
+    return (i+1) + "\n" + srtTime(l[0]) + " --> " + srtTime(end) + "\n" + l[1] + ": " + l[2] + "\n";
+  }).join("\n");
+  download(slug(ep.title) + ".srt", srt);
+});
+
+renderEpisode();
+</script>
+</body>
+</html>
