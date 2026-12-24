@@ -189,11 +189,13 @@
   .style-card{position:relative;border:1.5px solid var(--line);background:var(--surface2);border-radius:12px;
     padding:6px 6px 8px;color:var(--ink);text-align:center}
   .style-card:hover{border-color:var(--amber)}
-  .style-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent);
-    background:color-mix(in srgb, var(--accent) 10%, var(--surface))}
-  .style-card[aria-pressed="true"]::after{content:"\2713";position:absolute;top:-7px;right:-7px;width:21px;height:21px;
-    border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12.5px;font-weight:800;
-    display:grid;place-items:center;z-index:2}
+  .style-card[aria-pressed="true"]{border-color:var(--accent);border-width:2.5px;
+    box-shadow:0 0 0 2px var(--accent),0 6px 16px rgba(14,116,144,.25);
+    background:color-mix(in srgb, var(--accent) 16%, var(--surface))}
+  .style-card[aria-pressed="true"] .style-name{color:var(--accent)}
+  .style-card[aria-pressed="true"]::after{content:"\2713";position:absolute;top:-9px;right:-9px;width:26px;height:26px;
+    border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800;
+    display:grid;place-items:center;z-index:2;border:2px solid var(--surface)}
   .style-thumb{position:relative;height:58px;border-radius:8px;overflow:hidden;margin-bottom:6px}
   .style-thumb::before{content:"";position:absolute;left:50%;top:13px;width:21px;height:21px;border-radius:50%;
     transform:translateX(-50%);background:rgba(18,34,46,.55)}
@@ -451,7 +453,7 @@
         </div>
         <div class="slider">
           <div class="row"><label for="tolRange">Cleaning strength</label><span class="val" data-val-for="tolerance"></span></div>
-          <input type="range" id="tolRange" data-setting="tolerance" min="10" max="95" step="1" value="38">
+          <input type="range" id="tolRange" data-setting="tolerance" min="10" max="95" step="1" value="55">
         </div>
         <div class="note">The background changes cleanest on a photo taken in front of a plain wall. If hair or clothes start getting cut, <b>lower the cleaning strength</b>; if the old color is left behind, <b>raise it</b>.</div>
       </div>
@@ -578,16 +580,16 @@ var photos = [], activeId = null, showOriginal = false, sheetCopies = 8, uid = 1
 
 function $(id){ return document.getElementById(id); }
 function defaultSettings(){
-  return { format:"passport", bgMode:"color", bg:"#a9d6f2", removeBg:true, tolerance:38,
+  return { format:"passport", bgMode:"color", bg:"#a9d6f2", removeBg:true, tolerance:55,
     zoom:100, panX:0, panY:0, rotate:0, flip:false,
     brightness:100, contrast:100, saturation:100, warmth:0, smooth:0, vignette:0,
     suit:"none", suitY:76, suitScale:100, border:false,
     bg2:"#7ea9c0", tint:"#000000", tintAlpha:0, hue:0, styleId:"" };
 }
 function active(){ for(var i=0;i<photos.length;i++) if(photos[i].id===activeId) return photos[i]; return photos[0]||null; }
-function toast(msg){
+function toast(msg,ms){
   var t=$("toast"); t.textContent=msg; t.classList.add("on");
-  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("on"); },2600);
+  clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("on"); },ms||2600);
 }
 function aspectOf(p){
   var f=FORMATS[p.s.format];
@@ -608,46 +610,74 @@ function processedCanvas(p){
   var data;
   try{ data=ctx.getImageData(0,0,w,h); }catch(e){ p._proc={tol:tol,canvas:c}; return c; }
   var px=data.data;
-  // background color: median color of points along the top edge
-  var samples=[];
-  [0.04,0.2,0.38,0.5,0.62,0.8,0.96].forEach(function(fx){
-    var i=(2*w+Math.floor(fx*(w-1)))*4; samples.push([px[i],px[i+1],px[i+2]]);
+  /* Background reference colors: median of the top edge, left edge and
+     right edge separately — real phone photos rarely have one flat
+     background color (light falls off, walls shade differently), so a
+     pixel counts as background if it is close to ANY of the three. */
+  function medianColor(points){
+    return [0,1,2].map(function(ch){
+      var vals=points.map(function(s){return s[ch];}).sort(function(a,b){return a-b;});
+      return vals[Math.floor(vals.length/2)];
+    });
+  }
+  var topPts=[], leftPts=[], rightPts=[];
+  [0.04,0.14,0.24,0.34,0.44,0.56,0.66,0.76,0.86,0.96].forEach(function(fx){
+    var i=(2*w+Math.floor(fx*(w-1)))*4; topPts.push([px[i],px[i+1],px[i+2]]);
   });
-  [0.1,0.3].forEach(function(fy){
-    var i=(Math.floor(fy*(h-1))*w+2)*4; samples.push([px[i],px[i+1],px[i+2]]);
-    var j=(Math.floor(fy*(h-1))*w+(w-3))*4; samples.push([px[j],px[j+1],px[j+2]]);
+  [0.05,0.1,0.15,0.2,0.25,0.3].forEach(function(fy){ /* beside the head only — lower down could sample clothes */
+    var i=(Math.floor(fy*(h-1))*w+2)*4; leftPts.push([px[i],px[i+1],px[i+2]]);
+    var j=(Math.floor(fy*(h-1))*w+(w-3))*4; rightPts.push([px[j],px[j+1],px[j+2]]);
   });
-  var ref=[0,1,2].map(function(ch){
-    var vals=samples.map(function(s){return s[ch];}).sort(function(a,b){return a-b;});
-    return vals[Math.floor(vals.length/2)];
-  });
-  /* Compute every pixel's distance from the background color once,
-     so the preview does not freeze on phones */
+  var refs=[medianColor(topPts),medianColor(leftPts),medianColor(rightPts)];
+  /* Compute every pixel's distance from the nearest background color
+     once, so the preview does not freeze on phones */
   var distArr=new Float32Array(w*h);
   for(var q=0;q<w*h;q++){
-    var qi=q*4, dr=px[qi]-ref[0], dg=px[qi+1]-ref[1], db=px[qi+2]-ref[2];
-    distArr[q]=Math.sqrt(dr*dr*0.3+dg*dg*0.59+db*db*0.11)*1.9;
+    var qi=q*4, best=1e9;
+    for(var r=0;r<3;r++){
+      var dr=px[qi]-refs[r][0], dg=px[qi+1]-refs[r][1], db=px[qi+2]-refs[r][2];
+      var dd=dr*dr*0.3+dg*dg*0.59+db*db*0.11;
+      if(dd<best) best=dd;
+    }
+    distArr[q]=Math.sqrt(best)*1.9;
   }
-  var limit=tol*1.55, visited=new Uint8Array(w*h),
+  var limit=tol*1.9, visited=new Uint8Array(w*h), cleared=0,
       stack=new Int32Array(w*h), sp=0;
   function seed(x,y){
     var idx=y*w+x;
-    if(!visited[idx] && distArr[idx]<limit){ visited[idx]=1; stack[sp++]=idx; }
+    if(!visited[idx] && distArr[idx]<=tol){ visited[idx]=1; stack[sp++]=idx; }
   }
-  for(var x=0;x<w;x++){ seed(x,0); seed(x,h-1); }
+  /* No bottom-edge seeding: in a portrait the person's clothes touch
+     the bottom of the frame, and seeding there can eat a dark shirt
+     against a dark background. Background at the bottom corners is
+     still reached by growing down the sides. */
+  for(var x=0;x<w;x++){ seed(x,0); }
   for(var y=0;y<h;y++){ seed(0,y); seed(w-1,y); }
+  /* Region growing with a local-step gate: the fill may follow a
+     gradually shading wall, but it stops at a sharp color jump —
+     that jump is the edge of the face, hair or clothes. Without
+     this gate a strong tolerance leaks into skin tones. */
+  var stepLimit=Math.max(12,tol*0.38);
+  function grow(from,to){
+    if(visited[to] || distArr[to]>=limit) return;
+    var a=from*4, b=to*4;
+    var dr=px[a]-px[b], dg=px[a+1]-px[b+1], db=px[a+2]-px[b+2];
+    if(Math.sqrt(dr*dr*0.3+dg*dg*0.59+db*db*0.11)*1.9>stepLimit) return;
+    visited[to]=1; stack[sp++]=to;
+  }
   while(sp>0){
     var idx=stack[--sp], i=idx*4, d=distArr[idx];
     if(d<=tol) px[i+3]=0;
     else px[i+3]=Math.round(255*Math.min(1,(d-tol)/(limit-tol)));
+    if(px[i+3]<128) cleared++;
     var cx=idx%w, cy=(idx/w)|0;
-    if(cx>0 && !visited[idx-1] && distArr[idx-1]<limit){ visited[idx-1]=1; stack[sp++]=idx-1; }
-    if(cx<w-1 && !visited[idx+1] && distArr[idx+1]<limit){ visited[idx+1]=1; stack[sp++]=idx+1; }
-    if(cy>0 && !visited[idx-w] && distArr[idx-w]<limit){ visited[idx-w]=1; stack[sp++]=idx-w; }
-    if(cy<h-1 && !visited[idx+w] && distArr[idx+w]<limit){ visited[idx+w]=1; stack[sp++]=idx+w; }
+    if(cx>0) grow(idx,idx-1);
+    if(cx<w-1) grow(idx,idx+1);
+    if(cy>0) grow(idx,idx-w);
+    if(cy<h-1) grow(idx,idx+w);
   }
   ctx.putImageData(data,0,0);
-  p._proc={tol:tol,canvas:c};
+  p._proc={tol:tol,canvas:c,transparentPct:100*cleared/(w*h)};
   return c;
 }
 
@@ -1208,6 +1238,7 @@ function applyStyle(p,st){
   if(st.enhance) autoEnhance(p);
   Object.keys(st.set).forEach(function(k){ p.s[k]=st.set[k]; });
   p.s.removeBg=true;
+  p.s.tolerance=Math.max(p.s.tolerance,55);
   p.s.styleId=st.id;
 }
 function buildStyleGrid(){
@@ -1222,7 +1253,8 @@ function buildStyleGrid(){
     var b=document.createElement("button");
     b.type="button"; b.className="style-card";
     b.setAttribute("data-style",st.id);
-    b.setAttribute("aria-pressed","false");
+    var cur=active();
+    b.setAttribute("aria-pressed", cur && cur.s.styleId===st.id ? "true":"false");
     b.setAttribute("aria-label","Apply "+st.name+" style");
     var th=document.createElement("span");
     th.className="style-thumb"+(st.light?" light":"");
@@ -1233,7 +1265,21 @@ function buildStyleGrid(){
     b.addEventListener("click",function(){
       var p=active(); if(!p){ toast("Upload a photo first"); return; }
       applyStyle(p,st); syncControls(); render();
-      toast("Style applied: "+st.name+" — portrait ready");
+      document.querySelectorAll(".style-card").forEach(function(x){
+        x.setAttribute("aria-pressed", x.getAttribute("data-style")===st.id ? "true":"false");
+      });
+      /* On a phone the preview sits above the style grid — bring it
+         into view so the change is actually seen. Skip the scroll
+         when the preview is already mostly on screen (desktop). */
+      var wrap=$("previewWrap"), rect=wrap.getBoundingClientRect();
+      var visibleH=Math.min(rect.bottom,window.innerHeight)-Math.max(rect.top,0);
+      if(visibleH<rect.height*0.6)
+        wrap.scrollIntoView({behavior:"smooth",block:"center"});
+      if(p.s.bgMode!=="original" && p._proc && p._proc.transparentPct<3){
+        toast("Style applied: "+st.name+". Tip: the background in this photo is busy, so it could not be cleaned much — raise \u2018Cleaning strength\u2019 in the Background tab, or use a photo taken in front of a plain wall for the best result.",5600);
+      } else {
+        toast("Style applied: "+st.name+" — portrait ready");
+      }
     });
     grid.appendChild(b);
   });
